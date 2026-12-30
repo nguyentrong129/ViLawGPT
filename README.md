@@ -1,68 +1,95 @@
-# ViLawGPT
+# ViLawGPT · Tra cứu pháp luật Việt Nam
 
-Tra cứu điều luật Việt Nam bằng tiếng Việt tự nhiên hoặc số hiệu văn bản. Bản cục bộ trả về trích đoạn, số điều, tên văn bản và liên kết nguồn để người đọc kiểm tra.
+ViLawGPT giúp người đọc tìm điều luật từ một câu hỏi tiếng Việt hoặc tra thẳng đến một khoản khi đã biết số hiệu văn bản. Ứng dụng mặc định trích nguyên văn và đính kèm nguồn để người đọc đối chiếu.
 
-[Notebook](notebooks/ViLaw.ipynb) · [Bàn giao](results/BAN_GIAO.md) · [Cấu trúc thư mục](docs/CAU_TRUC.md) · [Hướng dẫn chạy](docs/RUN-LOCAL.md) · [Slide](docs/slides/slide.pdf)
+[Notebook dự án](notebooks/ViLaw.ipynb) · [Slide dự án](docs/slides/slide.pdf) · [Mã nguồn truy xuất](backend/app/search.py) · [Kết quả thực nghiệm](results/BAN_GIAO.md)
 
-[Huấn luyện E5 bằng LoRA trên Kaggle](docs/KAGGLE-V3.md) · [Nguồn đánh giá](docs/NGUON_DANH_GIA.md)
+## Từ câu hỏi đến điều luật
 
-## Đánh giá trên 61.425 mục
+Hai truy vấn dưới đây đều đưa **Điều 25 Bộ luật Lao động 2019** lên vị trí đầu trong lần thử với API cục bộ.
 
-Chấm 764 câu hỏi chưa dùng để huấn luyện hoặc chọn checkpoint. Loại 24 mã trùng giữa train và test trước khi chia dữ liệu. Mỗi câu có thể có nhiều điều liên quan. Recall là trung bình theo câu, độ trễ tính bằng ms sau khi nạp mô hình và dựng chỉ mục.
+| Người dùng nhập | Hệ thống xử lý | Kết quả hiển thị |
+|---|---|---|
+| Thời gian thử việc tối đa là bao lâu? | Tìm theo ngữ nghĩa, sau đó xếp hạng theo từ khóa và tiêu đề | Trích đoạn về thời gian thử việc kèm nguồn |
+| Khoản 2 Điều 25 của 45/2019/QH14 | Tra theo số hiệu và số điều, sau đó chọn khoản | Nguyên văn khoản 2 kèm liên kết đến văn bản |
 
-| Phương pháp | Recall@1 | Recall@3 | Recall@5 | MRR@5 | nDCG@5 | p50 | p95 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| BM25 CPU | 0,4084 | 0,6047 | 0,6760 | 0,5137 | 0,5541 | 8,33 | 11,38 |
-| E5-small gốc | 0,4548 | 0,6649 | 0,7565 | 0,5691 | 0,6153 | 10,38 | 11,49 |
-| E5-small LoRA | 0,5281 | 0,6990 | 0,7624 | 0,6214 | 0,6560 | 10,28 | 11,43 |
-| LoRA + Cross-Encoder | 0,4804 | 0,6558 | 0,7251 | 0,5779 | 0,6141 | 39,95 | 55,79 |
+## Kiến trúc ứng dụng
 
-Chênh lệch MRR@5 so với E5 gốc, khoảng tin cậy 95% từ 2.000 lần lấy mẫu lại theo cặp câu hỏi
+Bản web chạy trên CPU với **Python, FastAPI, ONNX Runtime và FAISS**. Kho cục bộ có 2.623 mục thuộc 37 hồ sơ văn bản, gồm 2.537 mục có nội dung và 86 mục chỉ có tiêu đề.
 
-- LoRA đạt mức thay đổi 0,0523, từ 0,0328 đến 0,0730.
-- LoRA và Cross-Encoder đạt mức thay đổi 0,0087, từ -0,0136 đến 0,0303.
+```mermaid
+flowchart TD
+    A["Câu hỏi tiếng Việt"] --> B["Chuẩn hóa câu hỏi và chữ viết tắt"]
+    B --> C{"Có số hiệu văn bản và số điều?"}
+    C -->|Có| D["Tra trực tiếp theo khóa"]
+    C -->|Không| E["Mã hóa bằng multilingual-e5-base"]
+    E --> F["Tìm vector gần nhất bằng FAISS"]
+    F --> G["Lọc theo phạm vi và xếp hạng kết quả"]
+    D --> H["Chọn đoạn trích và gắn nguồn"]
+    G -->|Có căn cứ| H
+    G -->|Thiếu căn cứ| I["Đề nghị bổ sung thông tin"]
+```
 
-Đây là kết quả truy xuất trên bản chia riêng từ GreenNode, không đo chất lượng tư vấn pháp luật hay điểm thi chính thức. Độ trễ của Cross-Encoder tính cả bước tìm kiếm LoRA. BM25 chạy trên CPU và ba cấu hình còn lại chạy trên GPU.
+- **Tra cứu trực tiếp** bỏ qua bước mã hóa câu hỏi khi câu hỏi có cả số hiệu văn bản và số điều. Trên [59 truy vấn theo số điều](results/BAN_GIAO.md), cả hai phiên bản đều tìm đúng 59/59. Trung vị thời gian tra cứu giảm từ 10,92 xuống 0,43 ms trên máy thử nghiệm.
+- **Tra cứu theo ngữ nghĩa** kết hợp độ tương đồng vector 768 chiều với tín hiệu từ khóa và tiêu đề. [Bộ lọc phạm vi](backend/app/scope.py) dùng ngưỡng 0,88 được chọn trên [48 câu mô phỏng](results/scope_dev.json).
+- **Trả lời có nguồn** hoạt động không cần khóa API. Nếu bật Gemini, máy chủ gửi câu hỏi và đoạn trích đến Google. Khi dịch vụ lỗi hoặc trích dẫn không hợp lệ, ứng dụng quay về trích nguyên văn.
 
-**E5-small LoRA đạt điểm cao nhất trên tập này.** Recall@1 tăng 7,33 điểm phần trăm và MRR@5 tăng 0,0523 so với E5 gốc. Xếp hạng lại bằng Cross-Encoder làm MRR@5 giảm từ 0,6214 xuống 0,5779, đồng thời tăng trung vị độ trễ từ 10,28 lên 39,95 ms. Kết quả trên kho cục bộ nhỏ khác với phép đo này.
+## Thực nghiệm truy xuất
 
-[Kết quả chi tiết](results/gpu_metrics.json)
+### Tinh chỉnh E5-small bằng LoRA
+
+Thí nghiệm so sánh bốn phương pháp tìm kiếm trên **61.425 mục và 764 câu hỏi** từ GreenNode. Trước khi chia dữ liệu, nhóm loại 24 mã câu hỏi trùng giữa tập huấn luyện và tập kiểm tra. Các câu dùng để chấm điểm được giữ riêng trong quá trình huấn luyện và chọn phiên bản mô hình.
+
+| Phương pháp | Recall@1 | Recall@5 | MRR@5 | Trung vị | p95 |
+|---|---:|---:|---:|---:|---:|
+| BM25 | 0,4084 | 0,6760 | 0,5137 | 8,33 ms | 11,38 ms |
+| E5-small gốc | 0,4548 | 0,7565 | 0,5691 | 10,38 ms | 11,49 ms |
+| **E5-small + LoRA** | **0,5281** | **0,7624** | **0,6214** | 10,28 ms | 11,43 ms |
+| LoRA + Cross-Encoder | 0,4804 | 0,7251 | 0,5779 | 39,95 ms | 55,79 ms |
+
+**LoRA tăng Recall@1 thêm 7,33 điểm phần trăm** so với E5-small gốc. MRR@5 tăng 0,0523 với khoảng tin cậy 95% từ 0,0328 đến 0,0730, ước lượng bằng 2.000 lần lấy mẫu lại theo cặp câu hỏi.
+
+Bước xếp hạng lại bằng Cross-Encoder làm MRR@5 giảm từ 0,6214 xuống 0,5779 và tăng độ trễ trung vị gần bốn lần. Trong thí nghiệm này, E5-small tinh chỉnh bằng LoRA cho kết quả tốt nhất khi dùng riêng.
+
+BM25 chạy trên CPU, các mô hình E5 chạy trên GPU. Độ trễ được đo sau khi nạp mô hình và dựng chỉ mục. Mỗi câu có thể có nhiều điều liên quan. Recall@k đo tỷ lệ điều liên quan tìm được trong k kết quả đầu, còn MRR@5 ưu tiên kết quả đúng xuất hiện ở thứ hạng cao.
+
+[Nguồn dữ liệu và cách chia tập](docs/NGUON_DANH_GIA.md) · [Huấn luyện trên Kaggle](docs/KAGGLE-V3.md) · [Số liệu đầy đủ](results/gpu_metrics.json)
+
+### Kiểm thử bản web cục bộ
+
+Bản web dùng **E5-base** và bộ quy tắc tra cứu riêng. Trên [35 câu kiểm thử nội bộ](tests_data/holdout.json), hệ thống tìm đúng điều tham chiếu ở vị trí đầu cho **27/30 câu**, trong ba kết quả đầu cho **30/30 câu** và từ chối đúng **5/5 câu ngoài phạm vi**.
+
+Bộ câu hỏi nhỏ này dùng để phát hiện lỗi hồi quy. Hai phép đánh giá dùng kho văn bản và cách gán nhãn khác nhau nên không thể so sánh trực tiếp điểm số. [Xem kết quả từng câu](results/retrieval.json).
 
 ## Chạy trên Windows
 
-Mở PowerShell trong thư mục ViLawGPT. Cần Python 3.12, uv và bộ dữ liệu, chỉ mục của dự án. Sau khi clone, đặt `vilaw_index.faiss` và `vilaw_keys.json` gốc vào `data_pipeline/data/processed/` theo [hướng dẫn](docs/RUN-LOCAL.md). Lần đầu cần Internet nếu chưa lưu E5.
+> **Dữ liệu cần chuẩn bị** — Hai tệp gốc `vilaw_index.faiss` và `vilaw_keys.json` nằm ngoài Git. Cần có cả hai tệp từ bộ dữ liệu dự án để khởi động ứng dụng. Bạn có thể xem mã nguồn, notebook và kết quả đánh giá ngay trên GitHub.
+
+1. Cài Python 3.12 và `uv`, sau đó mở PowerShell tại thư mục gốc của repo.
+2. Đặt hai tệp trên vào `data_pipeline/data/processed/`.
+3. Chạy lệnh dưới đây. Lần đầu cần Internet để cài thư viện và tải mô hình. Script kiểm tra mã SHA-256 và dựng các vector bổ sung còn thiếu.
 
 ```powershell
 .\Start-ViLaw.ps1
 ```
 
-Mở [giao diện](http://127.0.0.1:8787/) hoặc [tài liệu API](http://127.0.0.1:8787/docs). Thử “Khoản 2 Điều 25 BLLĐ” và “Điều 1 của 68/2025/QH15”. Nhấn Ctrl+C để dừng. Không cần khóa API cho chế độ trích văn bản.
+Mở [giao diện tra cứu](http://127.0.0.1:8787/) hoặc [tài liệu API](http://127.0.0.1:8787/docs). Để thử trực tiếp, gửi yêu cầu `POST /api/chat` với nội dung sau.
 
-## Kiến trúc
-
-```mermaid
-flowchart TD
-    Q[Câu hỏi] --> N[Chuẩn hóa từ viết tắt]
-    N --> D{Có số hiệu và số điều?}
-    D -->|Có| K[Tra khóa văn bản và điều]
-    D -->|Không| E[E5 đa ngôn ngữ trên CPU]
-    E --> F[FAISS 768 chiều]
-    F --> R[Xếp hạng theo ngữ nghĩa, từ khóa và tiêu đề]
-    R --> S[Kiểm tra nguồn và chọn khoản]
-    K --> S
-    S --> T[Trích đoạn và liên kết nguồn hoặc từ chối]
+```json
+{
+  "question": "Thời gian thử việc tối đa là bao lâu?",
+  "top_k": 3
+}
 ```
 
-Bộ gốc có 2.552 mục. Bản mới nối 71 vector vào RAM khi khởi động, tổng cộng 2.623 mục thuộc 37 mã hồ sơ. Có 2.537 mục có thân bài và 86 mục chỉ có tiêu đề. Trạng thái hiệu lực phản ánh thời điểm thu thập. Hãy kiểm tra văn bản hiện hành trước khi sử dụng.
+Phản hồi gồm câu trả lời (`answer`), nguồn (`sources`), chế độ trả lời (`mode`) và thời gian xử lý (`ms`). Để chạy bộ kiểm thử, mở một cửa sổ PowerShell khác tại thư mục gốc.
 
-## Đánh giá truy xuất trên web cục bộ
+```powershell
+.\.venv\Scripts\python.exe -B -m pytest -q backend/tests
+```
 
-| Cấu hình | Hit@1 | Hit@3 | MRR@5 | Từ chối đúng |
-|---|---:|---:|---:|---:|
-| Bản gốc | 27/30 | 30/30 | 0,950 | 5/5 |
-| BM25 toàn văn thử nghiệm | 25/30 | 30/30 | 0,911 | 5/5 |
-| Bản cục bộ hiện tại | 27/30 | 30/30 | 0,950 | 5/5 |
+[Hướng dẫn cài đặt](docs/RUN-LOCAL.md) · [Cấu trúc thư mục](docs/CAU_TRUC.md) · [API FastAPI](backend/app/main.py) · [Bộ kiểm thử](backend/tests) · [Tài liệu R2AI gốc](docs/README-R2AI.md)
 
-Bộ kiểm tra nội bộ do nhóm tự biên soạn từ kho, mỗi câu có tối đa một điều tham chiếu. Chưa có điểm thi chính thức hoặc kiểm định chất lượng tư vấn. [Xem chi tiết từng câu](results/retrieval.json).
+## Phạm vi sử dụng
 
-Bản [R2AI gốc](docs/README-R2AI.md) mô tả cả luồng thử nghiệm GPU và cấu hình lịch sử. Dùng hướng dẫn cục bộ ở trên để chạy phiên bản này.
+ViLawGPT hỗ trợ tra cứu và nghiên cứu truy xuất thông tin. Điểm đánh giá phản ánh khả năng tìm điều luật trong các tập dữ liệu đã nêu. Kho có thể thiếu văn bản mới hoặc chưa cập nhật tình trạng hiệu lực. Hãy đối chiếu với nguồn chính thức trước khi áp dụng.
