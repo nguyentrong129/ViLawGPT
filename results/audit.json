@@ -1,0 +1,1148 @@
+{
+ "inputs": {
+  "learn.json": "4d161145fc5a1661a802fad558f227174c0f2aa4e476c87a44c918c4423d7696",
+  "dev.json": "a7acfda889d567cd63537fa936c7c83f3fc027a0c7e06ff6a9fba9c81fb8100a",
+  "passages.json": "6f2b8e9e936bfcc59a4f3a4a96746b5a6e9553059782a29a241b7f6a72138c8e",
+  "questions.json": "af084bc12032f490570d3ece42d94ba1eec46cca1ec2788ce64fe0fbd51548e5",
+  "gold.json": "210ca957b40ba380fbd48424b4c457431689f0c1a836cd80f43f775b1704b5ed"
+ },
+ "counts": {
+  "learn_items": 2168,
+  "dev_items": 240,
+  "test_items": 764,
+  "passages": 61425,
+  "distinct_codes": {
+   "train_pos": 1613,
+   "train_neg": 994,
+   "dev": 224,
+   "test": 426
+  }
+ },
+ "integrity": {
+  "missing_codes": {
+   "train_pos": {
+    "count": 0,
+    "examples": [],
+    "truncated": false
+   },
+   "train_neg": {
+    "count": 0,
+    "examples": [],
+    "truncated": false
+   },
+   "dev": {
+    "count": 0,
+    "examples": [],
+    "truncated": false
+   },
+   "test": {
+    "count": 0,
+    "examples": [],
+    "truncated": false
+   }
+  },
+  "train_pos_neg_conflicts": {
+   "count": 0,
+   "examples": [],
+   "truncated": false
+  },
+  "gold_question_mismatch": {
+   "in_gold_not_questions": {
+    "count": 0,
+    "examples": [],
+    "truncated": false
+   },
+   "in_questions_not_gold": {
+    "count": 0,
+    "examples": [],
+    "truncated": false
+   }
+  }
+ },
+ "code_overlap": {
+  "train_pos_x_test": {
+   "count": 0,
+   "examples": [],
+   "truncated": false
+  },
+  "train_neg_x_test": {
+   "count": 0,
+   "examples": [],
+   "truncated": false
+  },
+  "train_pos_x_dev": {
+   "count": 71,
+   "examples": [
+    "02/2019/tt-btc+3",
+    "06/2019/nđ-cp+3",
+    "06/2021/nđ-cp+50",
+    "07/2019/tt-bnv+6",
+    "10/2020/nđ-cp+9",
+    "100/2019/nđ-cp+12",
+    "100/2019/nđ-cp+16",
+    "100/2019/nđ-cp+17",
+    "100/2019/nđ-cp+31",
+    "100/2019/nđ-cp+32",
+    "100/2019/nđ-cp+37",
+    "100/2020/nđ-cp+6",
+    "109/2009/nđ-cp+12",
+    "120/2016/nđ-cp+5",
+    "126/2020/nđ-cp+16",
+    "14/2019/tt-bxd+7",
+    "140/2016/nđ-cp+9",
+    "141/2020/nđ-cp+7",
+    "149/2003/qđ-ttg+3",
+    "15/2016/tt-bca+6",
+    "15/2020/nđ-cp+8",
+    "155/2020/nđ-cp+147",
+    "155/2020/nđ-cp+159",
+    "155/2020/nđ-cp+3",
+    "158/2020/nđ-cp+3",
+    "169/2013/ttlt-btc-btttt+9",
+    "18/2019/nđ-cp+3",
+    "19/2013/tt-bgtvt+26",
+    "20/2012/qh13+1",
+    "20/2020/nđ-cp+13",
+    "20/2020/nđ-cp+16",
+    "20/2021/nđ-cp+11",
+    "22/2020/tt-bgdđt+8",
+    "23/2018/tt-bgtvt+11",
+    "23/2018/tt-bgtvt+22",
+    "25/2012/tt-bca+3",
+    "25/2012/tt-bca+6",
+    "25/2012/tt-bca+9",
+    "25/2020/nđ-cp+6",
+    "26/2019/nđ-cp+32",
+    "28/2018/tt-btc+8",
+    "29/2016/nđ-cp+1",
+    "33/2018/tt-blđtbxh+2",
+    "33/2018/tt-blđtbxh+7",
+    "35/2019/nđ-cp+12",
+    "35/2019/nđ-cp+3",
+    "36/2020/nđ-cp+6",
+    "36/2020/nđ-cp+8",
+    "37/2010/tt-byt+2",
+    "41/2019/qh14+52",
+    "42/2016/tt-btnmt+3",
+    "45/2017/tt-byt+12",
+    "47/2011/tt-bca+7",
+    "49/2018/tt-byt+2",
+    "53/2020/nđ-cp+3",
+    "54/2019/nđ-cp+9",
+    "58/2019/tt-btc+4",
+    "58/2020/tt-bca+11",
+    "58/2020/tt-bca+12",
+    "58/2020/tt-bca+9",
+    "59/2020/qh14+48",
+    "63/2019/nđ-cp+36",
+    "69/2018/nđ-cp+47",
+    "70/2018/nđ-cp+3",
+    "82/2020/nđ-cp+15",
+    "82/2020/nđ-cp+6",
+    "87/2018/nđ-cp+3",
+    "91/2015/qh13+532",
+    "91/2015/qh13+620",
+    "94/2019/nđ-cp+2",
+    "98/2020/nđ-cp+4"
+   ],
+   "truncated": false
+  },
+  "train_neg_x_dev": {
+   "count": 53,
+   "examples": [
+    "02/2019/tt-btc+3",
+    "06/2019/nđ-cp+3",
+    "06/2021/nđ-cp+50",
+    "07/2019/tt-bnv+6",
+    "10/2020/nđ-cp+9",
+    "100/2019/nđ-cp+12",
+    "100/2019/nđ-cp+16",
+    "100/2019/nđ-cp+17",
+    "100/2019/nđ-cp+31",
+    "100/2019/nđ-cp+32",
+    "100/2019/nđ-cp+37",
+    "100/2020/nđ-cp+6",
+    "109/2009/nđ-cp+12",
+    "120/2016/nđ-cp+5",
+    "14/2019/tt-bxd+7",
+    "141/2020/nđ-cp+7",
+    "149/2003/qđ-ttg+3",
+    "15/2016/tt-bca+6",
+    "15/2020/nđ-cp+8",
+    "155/2020/nđ-cp+159",
+    "155/2020/nđ-cp+3",
+    "158/2020/nđ-cp+3",
+    "169/2013/ttlt-btc-btttt+9",
+    "19/2013/tt-bgtvt+26",
+    "20/2020/nđ-cp+16",
+    "20/2021/nđ-cp+11",
+    "22/2020/tt-bgdđt+8",
+    "23/2018/tt-bgtvt+11",
+    "23/2018/tt-bgtvt+22",
+    "25/2012/tt-bca+3",
+    "25/2012/tt-bca+6",
+    "26/2019/nđ-cp+32",
+    "28/2018/tt-btc+8",
+    "33/2018/tt-blđtbxh+7",
+    "35/2019/nđ-cp+3",
+    "36/2020/nđ-cp+6",
+    "37/2010/tt-byt+2",
+    "41/2019/qh14+52",
+    "45/2017/tt-byt+12",
+    "47/2011/tt-bca+7",
+    "53/2020/nđ-cp+3",
+    "58/2019/tt-btc+4",
+    "58/2020/tt-bca+11",
+    "58/2020/tt-bca+12",
+    "58/2020/tt-bca+9",
+    "59/2020/qh14+48",
+    "63/2019/nđ-cp+36",
+    "69/2018/nđ-cp+47",
+    "82/2020/nđ-cp+15",
+    "82/2020/nđ-cp+6",
+    "91/2015/qh13+620",
+    "94/2019/nđ-cp+2",
+    "98/2020/nđ-cp+4"
+   ],
+   "truncated": false
+  },
+  "dev_x_test": {
+   "count": 0,
+   "examples": [],
+   "truncated": false
+  },
+  "train_pos_x_train_neg": {
+   "count": 994,
+   "examples": [
+    "01/2011/tt-bnv+13",
+    "01/2012/tt-bng+10",
+    "01/2013/tt-bvhttdl+14",
+    "01/2013/tt-bvhttdl+4",
+    "01/2013/tt-bvhttdl+5",
+    "01/2013/tt-byt+9",
+    "01/2016/qh14+10",
+    "01/2016/tt-bca+5",
+    "01/2018/tt-bkhcn+2",
+    "01/2018/tt-bnv+4",
+    "01/2019/nđ-cp+10",
+    "01/2019/nđ-cp+13",
+    "01/2019/nđ-cp+17",
+    "01/2019/tt-bvhttdl+11",
+    "01/2019/tt-bvhttdl+13",
+    "01/2019/tt-bvhttdl+4",
+    "01/2019/tt-bvhttdl+6",
+    "01/2019/tt-vkstc+14",
+    "01/2020/tt-bng+21",
+    "01/2020/tt-bng+4",
+    "01/2020/tt-btttt+2",
+    "01/2020/tt-btttt+24",
+    "01/2020/tt-btttt+26",
+    "01/2020/tt-tandtc+22",
+    "01/2020/tt-tandtc+24",
+    "01/2020/tt-tandtc+3",
+    "01/2020/tt-tandtc+46",
+    "01/2020/tt-tandtc+9",
+    "01/2021/tt-btp+3",
+    "01/2021/tt-btp+4",
+    "01/2021/tt-nhnn+10",
+    "02/2018/tt-bkhđt+4",
+    "02/2019/nđ-cp+7",
+    "02/2019/nđ-cp+8",
+    "02/2019/tt-bqp+3",
+    "02/2019/tt-btc+3",
+    "02/2019/tt-bxd+9",
+    "02/2020/tt-blđtbxh+10",
+    "02/2020/tt-blđtbxh+9",
+    "02/2020/tt-btttt+18",
+    "02/2020/tt-btttt+19",
+    "02/2020/tt-btttt+5",
+    "02/2020/tt-bvhttdl+17",
+    "02/2020/tt-bvhttdl+19",
+    "02/2020/tt-bvhttdl+25",
+    "02/2020/tt-byt+4",
+    "02/2020/tt-byt+8",
+    "02/2020/tt-byt+9",
+    "02/2020/tt-nhnn+4",
+    "02/2021/tt-bgdđt+3",
+    "02/2021/tt-bgdđt+4",
+    "03/2003/qh11+12",
+    "03/2011/nđ-cp+6",
+    "03/2013/tt-ttcp+11",
+    "03/2013/tt-ttcp+7",
+    "03/2019/nđ-cp+12",
+    "03/2019/tt-btp+8",
+    "03/2019/tt-btp+9",
+    "03/2020/qđ-ttg+28",
+    "03/2020/qđ-ttg+34",
+    "03/2020/qđ-ttg+4",
+    "03/2020/tt-bgdđt+5",
+    "03/2020/tt-bgtvt+19",
+    "03/2020/tt-bgtvt+20",
+    "03/2020/tt-bgtvt+25",
+    "03/2020/tt-bgtvt+28",
+    "03/2020/tt-bgtvt+31",
+    "03/2020/tt-bgtvt+34",
+    "03/2020/tt-bgtvt+43",
+    "03/2020/tt-bgtvt+50",
+    "04/2014/tt-btttt+6",
+    "04/2015/tt-btp+17",
+    "04/2015/tt-btp+5",
+    "04/2015/tt-btp+8",
+    "04/2017/tt-btnmt+3",
+    "04/2019/tt-bkhcn+3",
+    "04/2019/tt-bkhcn+6",
+    "04/2019/tt-bkhcn+7",
+    "04/2019/tt-bkhđt+3",
+    "04/2020/tt-btp+12",
+    "04/2020/tt-btp+3",
+    "04/2021/tt-bgdđt+4",
+    "04/2021/tt-bgdđt+5",
+    "05/2014/tt-ttcp+9",
+    "05/2016/tt-btttt+10",
+    "05/2018/ttlt-vksndtc-tandtc-bca-bqp+13",
+    "05/2018/ttlt-vksndtc-tandtc-bca-bqp+6",
+    "05/2018/ttlt-vksndtc-tandtc-bca-bqp+8",
+    "05/2019/tt-bnnptnt+18",
+    "05/2019/tt-bnnptnt+4",
+    "05/2019/tt-bnnptnt+6",
+    "05/2021/nđ-cp+16",
+    "05/2021/nđ-cp+17",
+    "05/2021/nđ-cp+37",
+    "05/2021/nđ-cp+39",
+    "05/2021/nđ-cp+41",
+    "05/2021/nđ-cp+43",
+    "05/2021/nđ-cp+54",
+    "05/2021/nđ-cp+55",
+    "06/2016/tt-bxd+8",
+    "06/2016/ttlt-bvhttdl-bnv+8",
+    "06/2018/tt-btp+2",
+    "06/2018/tt-btp+5",
+    "06/2018/ttlt-vksndtc-tandtc-bca-btp-blđtbxh+17",
+    "06/2019/nđ-cp+3",
+    "06/2019/tt-bgdđt+2",
+    "06/2019/tt-bgdđt+9",
+    "06/2019/tt-bkhđt+4",
+    "06/2019/tt-bnnptnt+5",
+    "06/2019/tt-bnnptnt+6",
+    "06/2019/tt-nhnn+10",
+    "06/2020/tt-nhnn+3",
+    "06/2021/nđ-cp+18",
+    "06/2021/nđ-cp+19",
+    "06/2021/nđ-cp+26",
+    "06/2021/nđ-cp+3",
+    "06/2021/nđ-cp+34",
+    "06/2021/nđ-cp+44",
+    "06/2021/nđ-cp+50",
+    "06/2021/nđ-cp+9",
+    "07/2012/nđ-cp+12",
+    "07/2012/qđ-ttg+5",
+    "07/2012/qđ-ttg+6",
+    "07/2019/tt-bgdđt+4",
+    "07/2019/tt-bnv+6",
+    "07/2019/tt-bvhttdl+25",
+    "07/2019/tt-bvhttdl+9",
+    "07/2020/tt-btttt+2",
+    "07/2020/tt-btttt+8",
+    "08/2016/tt-btnmt+5",
+    "08/2016/tt-btnmt+6",
+    "08/2018/tt-bxd+3",
+    "08/2019/tt-blđtbxh+30",
+    "08/2019/tt-blđtbxh+33",
+    "08/2019/tt-blđtbxh+8",
+    "08/2020/nđ-cp+14",
+    "08/2020/nđ-cp+17",
+    "08/2020/nđ-cp+28",
+    "08/2020/nđ-cp+32",
+    "08/2020/nđ-cp+33",
+    "08/2020/nđ-cp+43",
+    "08/2020/nđ-cp+44",
+    "08/2020/nđ-cp+59",
+    "08/2020/nđ-cp+60",
+    "08/2021/nđ-cp+10",
+    "08/2021/nđ-cp+16",
+    "08/2021/nđ-cp+19",
+    "08/2021/nđ-cp+3",
+    "08/2021/nđ-cp+4",
+    "08/2021/nđ-cp+40",
+    "08/2021/nđ-cp+41",
+    "08/2021/nđ-cp+45",
+    "08/2021/nđ-cp+5",
+    "08/2021/nđ-cp+63",
+    "08/2021/nđ-cp+65",
+    "08/2021/nđ-cp+9",
+    "09/2012/tt-bvhttdl+5",
+    "09/2016/ttlt-bgdđt-btc-blđtbxh+7",
+    "09/2018/tt-bvhttdl+5",
+    "09/2019/nđ-cp+3",
+    "09/2019/qđ-ttg+1",
+    "09/2019/tt-nhnn+6",
+    "10/2009/tt-bnv+4",
+    "10/2017/tt-btttt+2",
+    "10/2020/nđ-cp+18",
+    "10/2020/nđ-cp+19",
+    "10/2020/nđ-cp+3",
+    "10/2020/nđ-cp+6",
+    "10/2020/nđ-cp+9",
+    "10/2020/tt-byt+7",
+    "10/2021/nđ-cp+27",
+    "10/2021/nđ-cp+5",
+    "10/2021/nđ-cp+9",
+    "100/2019/nđ-cp+10",
+    "100/2019/nđ-cp+11",
+    "100/2019/nđ-cp+12",
+    "100/2019/nđ-cp+13",
+    "100/2019/nđ-cp+16",
+    "100/2019/nđ-cp+17",
+    "100/2019/nđ-cp+19",
+    "100/2019/nđ-cp+20",
+    "100/2019/nđ-cp+21",
+    "100/2019/nđ-cp+22",
+    "100/2019/nđ-cp+24",
+    "100/2019/nđ-cp+30",
+    "100/2019/nđ-cp+31",
+    "100/2019/nđ-cp+32",
+    "100/2019/nđ-cp+34",
+    "100/2019/nđ-cp+37",
+    "100/2019/nđ-cp+38",
+    "100/2019/nđ-cp+44",
+    "100/2019/nđ-cp+49",
+    "100/2019/nđ-cp+52",
+    "100/2019/nđ-cp+62",
+    "100/2019/nđ-cp+66",
+    "100/2019/nđ-cp+71",
+    "100/2019/nđ-cp+76",
+    "100/2019/nđ-cp+8",
+    "100/2019/nđ-cp+81",
+    "100/2019/nđ-cp+9"
+   ],
+   "truncated": true
+  }
+ },
+ "law_overlap": {
+  "train_pos_x_test": 212,
+  "train_neg_x_test": 166,
+  "train_pos_x_dev": 138,
+  "train_neg_x_dev": 109,
+  "dev_x_test": 68,
+  "train_pos_x_train_neg": 445
+ },
+ "question_ids": {
+  "train_x_dev": {
+   "count": 0,
+   "examples": [],
+   "truncated": false
+  },
+  "train_x_test": {
+   "count": 0,
+   "examples": [],
+   "truncated": false
+  },
+  "dev_x_test": {
+   "count": 0,
+   "examples": [],
+   "truncated": false
+  }
+ },
+ "question_texts": {
+  "train_x_dev": {
+   "count": 0,
+   "examples": [],
+   "truncated": false
+  },
+  "train_x_test": {
+   "count": 0,
+   "examples": [],
+   "truncated": false
+  },
+  "dev_x_test": {
+   "count": 0,
+   "examples": [],
+   "truncated": false
+  },
+  "note": "exact NFC+casefold match only; near-dup not covered"
+ },
+ "passage_texts": {
+  "raw": {
+   "groups": 707,
+   "cross_split_groups": 4,
+   "examples": [
+    {
+     "codes": [
+      "146/2018/nð-cp+1",
+      "146/2018/nđ-cp+1"
+     ],
+     "splits": [],
+     "text_head": "điều 1. nhóm do người lao động và người sử dụng lao động đóng 1. người lao động làm việc theo hợp đồ"
+    },
+    {
+     "codes": [
+      "155/2020/nd-cp+1",
+      "155/2020/nđ-cp+1"
+     ],
+     "splits": [],
+     "text_head": "điều 1. phạm vi điều chỉnh 1. nghị định này quy định chi tiết thi hành khoản 2 điều 7, khoản 2 điều "
+    },
+    {
+     "codes": [
+      "63/2019/nđ-+1",
+      "63/2019/nđ-cp+1"
+     ],
+     "splits": [],
+     "text_head": "điều 1. phạm vi điều chỉnh 1. nghị định này quy định về các hành vi vi phạm hành chính, hình thức xử"
+    },
+    {
+     "codes": [
+      "19/2019/nđ-cp+1",
+      "19/2019/nđ+1"
+     ],
+     "splits": [],
+     "text_head": "điều 1. phạm vi điều chỉnh nghị định này quy định về nguyên tắc tổ chức họ, hụi, biêu, phường (sau đ"
+    },
+    {
+     "codes": [
+      "84/2019/nđ-+1",
+      "84/2019/nđ-cp+1"
+     ],
+     "splits": [],
+     "text_head": "điều 1. phạm vi điều chỉnh nghị định này quy định chi tiết khoản 5 điều 36, khoản 4 điều 37, khoản 3"
+    },
+    {
+     "codes": [
+      "24/2020/nd-cp+1",
+      "24/2020/nđ-cp+1"
+     ],
+     "splits": [],
+     "text_head": "điều 1. phạm vi điều chỉnh nghị định này quy định chi tiết một số điều của luật phòng, chống tác hại"
+    },
+    {
+     "codes": [
+      "91/2019/nd-cp+1",
+      "91/2019/nđ-cp+1"
+     ],
+     "splits": [],
+     "text_head": "điều 1. phạm vi điều chỉnh nghị định này quy định các hành vi vi phạm hành chính, hình thức xử phạt,"
+    },
+    {
+     "codes": [
+      "38/2019/nđ-cp+1",
+      "72/2018/nđ-cp+1"
+     ],
+     "splits": [],
+     "text_head": "điều 1. phạm vi điều chỉnh nghị định này quy định mức lương cơ sở áp dụng đối với cán bộ, công chức,"
+    },
+    {
+     "codes": [
+      "141/2017/nđ-cp+1",
+      "157/2018/nđ-cp+1"
+     ],
+     "splits": [],
+     "text_head": "điều 1. phạm vi điều chỉnh nghị định này quy định mức lương tối thiểu vùng áp dụng đối với người lao"
+    },
+    {
+     "codes": [
+      "102/2017/nð-cp+1",
+      "102/2017/nđ-cp+1"
+     ],
+     "splits": [],
+     "text_head": "điều 1. phạm vi điều chỉnh nghị định này quy định thủ tục đăng ký biện pháp bảo đảm, cung cấp thông "
+    },
+    {
+     "codes": [
+      "145/2017/tt-bqp+1",
+      "79/2019/tt-bqp+1"
+     ],
+     "splits": [],
+     "text_head": "điều 1. phạm vi điều chỉnh thông tư này hướng dẫn thực hiện mức lương cơ sở đối với các đối tượng đa"
+    },
+    {
+     "codes": [
+      "09/2014/ttlt-btp-tandtc-vksndtc-btc+1",
+      "09/2014/ttlt-btp-tandtc-vksndtc+1"
+     ],
+     "splits": [],
+     "text_head": "điều 1. phạm vi điều chỉnh thông tư này hướng dẫn về thủ tục, chi phí thực hiện công việc của thừa p"
+    },
+    {
+     "codes": [
+      "03/2021/tt-bgddt+1",
+      "03/2021/tt-bgdđt+1"
+     ],
+     "splits": [],
+     "text_head": "điều 1. phạm vi điều chỉnh và đối tượng áp dụng 1. thông tư này quy định mã số, tiêu chuẩn chức danh"
+    },
+    {
+     "codes": [
+      "76/2017/nđ-cp+1",
+      "88/2018/nđ-cp+1"
+     ],
+     "splits": [
+      "train_pos"
+     ],
+     "text_head": "điều 1. đối tượng điều chỉnh nghị định này điều chỉnh mức lương hưu, trợ cấp bảo hiểm xã hội và trợ "
+    },
+    {
+     "codes": [
+      "09/2014/ttlt-btp-tandtc-vksndtc-btc+10",
+      "09/2014/ttlt-btp-tandtc-vksndtc+10"
+     ],
+     "splits": [],
+     "text_head": "điều 10. chấm dứt việc thi hành án 1. trường hợp người yêu cầu đề nghị văn phòng thừa phát lại không"
+    },
+    {
+     "codes": [
+      "63/2019/nđ-+10",
+      "63/2019/nđ-cp+10"
+     ],
+     "splits": [],
+     "text_head": "điều 10. hành vi vi phạm hành chính đối với các quy định về trao đổi, tặng cho tài sản công không đú"
+    },
+    {
+     "codes": [
+      "155/2020/nd-cp+10",
+      "155/2020/nđ-cp+10"
+     ],
+     "splits": [
+      "test"
+     ],
+     "text_head": "điều 10. hình thức chào bán chứng khoán ra công chúng 1. chào bán chứng khoán lần đầu ra công chúng "
+    },
+    {
+     "codes": [
+      "84/2019/nđ-+10",
+      "84/2019/nđ-cp+10"
+     ],
+     "splits": [],
+     "text_head": "điều 10. hồ sơ, trình tự và thẩm quyền cấp quyết định công nhận tổ chức khảo nghiệm phân bón 1. hồ s"
+    },
+    {
+     "codes": [
+      "102/2017/nð-cp+10",
+      "102/2017/nđ-cp+10"
+     ],
+     "splits": [],
+     "text_head": "điều 10. nhiệm vụ, quyền hạn, trách nhiệm của cơ quan đăng ký, cung cấp thông tin về biện pháp bảo đ"
+    },
+    {
+     "codes": [
+      "24/2020/nd-cp+10",
+      "24/2020/nđ-cp+10"
+     ],
+     "splits": [],
+     "text_head": "điều 10. nội dung chi, mức chi các hoạt động tư vấn cai nghiện rượu, bia 1. chi hỗ trợ thiết lập phò"
+    },
+    {
+     "codes": [
+      "19/2019/nđ-cp+10",
+      "19/2019/nđ+10"
+     ],
+     "splits": [],
+     "text_head": "điều 10. rút khỏi dây họ 1. thành viên đã lĩnh họ có thể rút khỏi dây họ nhưng phải góp các phần họ "
+    },
+    {
+     "codes": [
+      "91/2019/nd-cp+10",
+      "91/2019/nđ-cp+10"
+     ],
+     "splits": [],
+     "text_head": "điều 10. sử dụng đất rừng đặc dụng, đất rừng phòng hộ, đất rừng sản xuất vào mục đích khác không đượ"
+    },
+    {
+     "codes": [
+      "02/2019/tt-bvhttdl+10",
+      "03/2019/tt-bvhttdl+10",
+      "08/2019/tt-bvhttdl+10"
+     ],
+     "splits": [],
+     "text_head": "điều 10. tổ chức thực hiện 1. vụ pháp chế chủ trì, phối hợp với các cơ quan, đơn vị có liên quan hướ"
+    },
+    {
+     "codes": [
+      "146/2018/nð-cp+10",
+      "146/2018/nđ-cp+10"
+     ],
+     "splits": [],
+     "text_head": "điều 10. xác định số tiền đóng, hỗ trợ đối với một số đối tượng khi nhà nước điều chỉnh mức đóng bảo"
+    },
+    {
+     "codes": [
+      "03/2021/tt-bgddt+10",
+      "03/2021/tt-bgdđt+10"
+     ],
+     "splits": [],
+     "text_head": "điều 10. điều khoán áp dụng 1. giáo viên trung học cơ sở có bằng tốt nghiệp đại học thì được công nh"
+    },
+    {
+     "codes": [
+      "155/2020/nd-cp+100",
+      "155/2020/nđ-cp+100"
+     ],
+     "splits": [],
+     "text_head": "điều 100. hồ sơ đăng ký thành viên giao dịch đặc biệt, kho bạc nhà nước tham gia giao dịch công cụ n"
+    },
+    {
+     "codes": [
+      "155/2020/nd-cp+101",
+      "155/2020/nđ-cp+101"
+     ],
+     "splits": [],
+     "text_head": "điều 101. trình tự, thủ tục đăng ký thành viên giao dịch, thành viên giao dịch đặc biệt, kho bạc nhà"
+    },
+    {
+     "codes": [
+      "155/2020/nd-cp+102",
+      "155/2020/nđ-cp+102"
+     ],
+     "splits": [],
+     "text_head": "điều 102. điều kiện, hồ sơ, trình tự, thủ tục đăng ký thành viên giao dịch của công ty chứng khoán h"
+    },
+    {
+     "codes": [
+      "155/2020/nd-cp+103",
+      "155/2020/nđ-cp+103"
+     ],
+     "splits": [],
+     "text_head": "điều 103. tự nguyện hủy bỏ tư cách thành viên giao dịch, thành viên giao dịch đặc biệt, kho bạc nhà "
+    },
+    {
+     "codes": [
+      "155/2020/nd-cp+104",
+      "155/2020/nđ-cp+104"
+     ],
+     "splits": [],
+     "text_head": "điều 104. trình tự, thủ tục tự nguyện hủy bỏ tư cách thành viên giao dịch, thành viên giao dịch đặc "
+    },
+    {
+     "codes": [
+      "155/2020/nd-cp+105",
+      "155/2020/nđ-cp+105"
+     ],
+     "splits": [],
+     "text_head": "điều 105. đình chỉ hoạt động giao dịch của thành viên 1. sở giao dịch chứng khoán đình chỉ một phần "
+    },
+    {
+     "codes": [
+      "155/2020/nd-cp+106",
+      "155/2020/nđ-cp+106"
+     ],
+     "splits": [],
+     "text_head": "điều 106. hủy bỏ bắt buộc tư cách thành viên giao dịch, thành viên giao dịch đặc biệt 1. thành viên "
+    },
+    {
+     "codes": [
+      "155/2020/nd-cp+107",
+      "155/2020/nđ-cp+107"
+     ],
+     "splits": [],
+     "text_head": "điều 107. quy định chung 1. báo cáo tài chính của tổ chức đăng ký niêm yết phải tuân thủ các quy địn"
+    },
+    {
+     "codes": [
+      "155/2020/nd-cp+108",
+      "155/2020/nđ-cp+108"
+     ],
+     "splits": [],
+     "text_head": "điều 108. phân bảng niêm yết chứng khoán chứng khoán niêm yết được tổ chức phân bảng theo các khu vự"
+    },
+    {
+     "codes": [
+      "155/2020/nd-cp+109",
+      "155/2020/nđ-cp+109"
+     ],
+     "splits": [],
+     "text_head": "điều 109. điều kiện niêm yết cổ phiếu 1. điều kiện niêm yết cổ phiếu a) là công ty cổ phần có vốn đi"
+    },
+    {
+     "codes": [
+      "09/2014/ttlt-btp-tandtc-vksndtc-btc+11",
+      "09/2014/ttlt-btp-tandtc-vksndtc+11"
+     ],
+     "splits": [],
+     "text_head": "điều 11. biểu mẫu nghiệp vụ của văn phòng thừa phát lại 1. ban hành 113 biểu mẫu nghiệp vụ của văn p"
+    },
+    {
+     "codes": [
+      "24/2020/nd-cp+11",
+      "24/2020/nđ-cp+11"
+     ],
+     "splits": [
+      "train_pos"
+     ],
+     "text_head": "điều 11. chi sàng lọc, phát hiện sớm yếu tố nguy cơ đối với sức khỏe của người uống rượu, bia; người"
+    },
+    {
+     "codes": [
+      "19/2019/nđ-cp+11",
+      "19/2019/nđ+11"
+     ],
+     "splits": [],
+     "text_head": "điều 11. chấm dứt dây họ 1. dây họ chấm dứt khi thuộc một trong các trường hợp sau đây: a) theo thoả"
+    },
+    {
+     "codes": [
+      "02/2014/tt-ttcp+11",
+      "78/2013/tt-bqp+11"
+     ],
+     "splits": [],
+     "text_head": "điều 11. hiệu lực thi hành thông tư này có hiệu lực thi hành sau 45 ngày, kể từ ngày ký."
+    },
+    {
+     "codes": [
+      "63/2019/nđ-+11",
+      "63/2019/nđ-cp+11"
+     ],
+     "splits": [],
+     "text_head": "điều 11. hành vi vi phạm hành chính đối với các quy định về lấn chiếm trụ sở làm việc, cơ sở hoạt độ"
+    }
+   ],
+   "note": "identical raw text"
+  },
+  "normalized": {
+   "groups": 715,
+   "cross_split_groups": 4,
+   "examples": [
+    {
+     "codes": [
+      "146/2018/nð-cp+1",
+      "146/2018/nđ-cp+1"
+     ],
+     "splits": [],
+     "text_head": "điều 1. nhóm do người lao động và người sử dụng lao động đóng 1. người lao động làm việc theo hợp đồ"
+    },
+    {
+     "codes": [
+      "155/2020/nd-cp+1",
+      "155/2020/nđ-cp+1"
+     ],
+     "splits": [],
+     "text_head": "điều 1. phạm vi điều chỉnh 1. nghị định này quy định chi tiết thi hành khoản 2 điều 7, khoản 2 điều "
+    },
+    {
+     "codes": [
+      "63/2019/nđ-+1",
+      "63/2019/nđ-cp+1"
+     ],
+     "splits": [],
+     "text_head": "điều 1. phạm vi điều chỉnh 1. nghị định này quy định về các hành vi vi phạm hành chính, hình thức xử"
+    },
+    {
+     "codes": [
+      "84/2019/nđ-+1",
+      "84/2019/nđ-cp+1"
+     ],
+     "splits": [],
+     "text_head": "điều 1. phạm vi điều chỉnh nghị định này quy định chi tiết khoản 5 điều 36, khoản 4 điều 37, khoản 3"
+    },
+    {
+     "codes": [
+      "24/2020/nd-cp+1",
+      "24/2020/nđ-cp+1"
+     ],
+     "splits": [],
+     "text_head": "điều 1. phạm vi điều chỉnh nghị định này quy định chi tiết một số điều của luật phòng, chống tác hại"
+    },
+    {
+     "codes": [
+      "91/2019/nd-cp+1",
+      "91/2019/nđ-cp+1"
+     ],
+     "splits": [],
+     "text_head": "điều 1. phạm vi điều chỉnh nghị định này quy định các hành vi vi phạm hành chính, hình thức xử phạt,"
+    },
+    {
+     "codes": [
+      "38/2019/nđ-cp+1",
+      "72/2018/nđ-cp+1"
+     ],
+     "splits": [],
+     "text_head": "điều 1. phạm vi điều chỉnh nghị định này quy định mức lương cơ sở áp dụng đối với cán bộ, công chức,"
+    },
+    {
+     "codes": [
+      "141/2017/nđ-cp+1",
+      "157/2018/nđ-cp+1",
+      "90/2019/nđ-cp+1"
+     ],
+     "splits": [],
+     "text_head": "điều 1. phạm vi điều chỉnh nghị định này quy định mức lương tối thiểu vùng áp dụng đối với người lao"
+    },
+    {
+     "codes": [
+      "102/2017/nð-cp+1",
+      "102/2017/nđ-cp+1"
+     ],
+     "splits": [],
+     "text_head": "điều 1. phạm vi điều chỉnh nghị định này quy định thủ tục đăng ký biện pháp bảo đảm, cung cấp thông "
+    },
+    {
+     "codes": [
+      "19/2019/nđ-cp+1",
+      "19/2019/nđ+1"
+     ],
+     "splits": [],
+     "text_head": "điều 1. phạm vi điều chỉnh nghị định này quy định về nguyên tắc tổ chức họ, hụi, biêu, phường (sau đ"
+    },
+    {
+     "codes": [
+      "145/2017/tt-bqp+1",
+      "79/2019/tt-bqp+1"
+     ],
+     "splits": [],
+     "text_head": "điều 1. phạm vi điều chỉnh thông tư này hướng dẫn thực hiện mức lương cơ sở đối với các đối tượng đa"
+    },
+    {
+     "codes": [
+      "09/2014/ttlt-btp-tandtc-vksndtc-btc+1",
+      "09/2014/ttlt-btp-tandtc-vksndtc+1"
+     ],
+     "splits": [],
+     "text_head": "điều 1. phạm vi điều chỉnh thông tư này hướng dẫn về thủ tục, chi phí thực hiện công việc của thừa p"
+    },
+    {
+     "codes": [
+      "03/2021/tt-bgddt+1",
+      "03/2021/tt-bgdđt+1"
+     ],
+     "splits": [],
+     "text_head": "điều 1. phạm vi điều chỉnh và đối tượng áp dụng 1. thông tư này quy định mã số, tiêu chuẩn chức danh"
+    },
+    {
+     "codes": [
+      "50/2018/nđ-cp+1",
+      "83/2012/nđ-cp+1"
+     ],
+     "splits": [],
+     "text_head": "điều 1. vị trí và chức năng thanh tra chính phủ là cơ quan ngang bộ của chính phủ, thực hiện chức nă"
+    },
+    {
+     "codes": [
+      "76/2017/nđ-cp+1",
+      "88/2018/nđ-cp+1"
+     ],
+     "splits": [
+      "train_pos"
+     ],
+     "text_head": "điều 1. đối tượng điều chỉnh nghị định này điều chỉnh mức lương hưu, trợ cấp bảo hiểm xã hội và trợ "
+    },
+    {
+     "codes": [
+      "09/2014/ttlt-btp-tandtc-vksndtc-btc+10",
+      "09/2014/ttlt-btp-tandtc-vksndtc+10"
+     ],
+     "splits": [],
+     "text_head": "điều 10. chấm dứt việc thi hành án 1. trường hợp người yêu cầu đề nghị văn phòng thừa phát lại không"
+    },
+    {
+     "codes": [
+      "63/2019/nđ-+10",
+      "63/2019/nđ-cp+10"
+     ],
+     "splits": [],
+     "text_head": "điều 10. hành vi vi phạm hành chính đối với các quy định về trao đổi, tặng cho tài sản công không đú"
+    },
+    {
+     "codes": [
+      "155/2020/nd-cp+10",
+      "155/2020/nđ-cp+10"
+     ],
+     "splits": [
+      "test"
+     ],
+     "text_head": "điều 10. hình thức chào bán chứng khoán ra công chúng 1. chào bán chứng khoán lần đầu ra công chúng "
+    },
+    {
+     "codes": [
+      "84/2019/nđ-+10",
+      "84/2019/nđ-cp+10"
+     ],
+     "splits": [],
+     "text_head": "điều 10. hồ sơ, trình tự và thẩm quyền cấp quyết định công nhận tổ chức khảo nghiệm phân bón 1. hồ s"
+    },
+    {
+     "codes": [
+      "102/2017/nð-cp+10",
+      "102/2017/nđ-cp+10"
+     ],
+     "splits": [],
+     "text_head": "điều 10. nhiệm vụ, quyền hạn, trách nhiệm của cơ quan đăng ký, cung cấp thông tin về biện pháp bảo đ"
+    },
+    {
+     "codes": [
+      "24/2020/nd-cp+10",
+      "24/2020/nđ-cp+10"
+     ],
+     "splits": [],
+     "text_head": "điều 10. nội dung chi, mức chi các hoạt động tư vấn cai nghiện rượu, bia 1. chi hỗ trợ thiết lập phò"
+    },
+    {
+     "codes": [
+      "19/2019/nđ-cp+10",
+      "19/2019/nđ+10"
+     ],
+     "splits": [],
+     "text_head": "điều 10. rút khỏi dây họ 1. thành viên đã lĩnh họ có thể rút khỏi dây họ nhưng phải góp các phần họ "
+    },
+    {
+     "codes": [
+      "91/2019/nd-cp+10",
+      "91/2019/nđ-cp+10"
+     ],
+     "splits": [],
+     "text_head": "điều 10. sử dụng đất rừng đặc dụng, đất rừng phòng hộ, đất rừng sản xuất vào mục đích khác không đượ"
+    },
+    {
+     "codes": [
+      "02/2019/tt-bvhttdl+10",
+      "03/2019/tt-bvhttdl+10",
+      "08/2019/tt-bvhttdl+10"
+     ],
+     "splits": [],
+     "text_head": "điều 10. tổ chức thực hiện 1. vụ pháp chế chủ trì, phối hợp với các cơ quan, đơn vị có liên quan hướ"
+    },
+    {
+     "codes": [
+      "146/2018/nð-cp+10",
+      "146/2018/nđ-cp+10"
+     ],
+     "splits": [],
+     "text_head": "điều 10. xác định số tiền đóng, hỗ trợ đối với một số đối tượng khi nhà nước điều chỉnh mức đóng bảo"
+    },
+    {
+     "codes": [
+      "03/2021/tt-bgddt+10",
+      "03/2021/tt-bgdđt+10"
+     ],
+     "splits": [],
+     "text_head": "điều 10. điều khoán áp dụng 1. giáo viên trung học cơ sở có bằng tốt nghiệp đại học thì được công nh"
+    },
+    {
+     "codes": [
+      "155/2020/nd-cp+100",
+      "155/2020/nđ-cp+100"
+     ],
+     "splits": [],
+     "text_head": "điều 100. hồ sơ đăng ký thành viên giao dịch đặc biệt, kho bạc nhà nước tham gia giao dịch công cụ n"
+    },
+    {
+     "codes": [
+      "155/2020/nd-cp+101",
+      "155/2020/nđ-cp+101"
+     ],
+     "splits": [],
+     "text_head": "điều 101. trình tự, thủ tục đăng ký thành viên giao dịch, thành viên giao dịch đặc biệt, kho bạc nhà"
+    },
+    {
+     "codes": [
+      "155/2020/nd-cp+102",
+      "155/2020/nđ-cp+102"
+     ],
+     "splits": [],
+     "text_head": "điều 102. điều kiện, hồ sơ, trình tự, thủ tục đăng ký thành viên giao dịch của công ty chứng khoán h"
+    },
+    {
+     "codes": [
+      "155/2020/nd-cp+103",
+      "155/2020/nđ-cp+103"
+     ],
+     "splits": [],
+     "text_head": "điều 103. tự nguyện hủy bỏ tư cách thành viên giao dịch, thành viên giao dịch đặc biệt, kho bạc nhà "
+    },
+    {
+     "codes": [
+      "155/2020/nd-cp+104",
+      "155/2020/nđ-cp+104"
+     ],
+     "splits": [],
+     "text_head": "điều 104. trình tự, thủ tục tự nguyện hủy bỏ tư cách thành viên giao dịch, thành viên giao dịch đặc "
+    },
+    {
+     "codes": [
+      "155/2020/nd-cp+105",
+      "155/2020/nđ-cp+105"
+     ],
+     "splits": [],
+     "text_head": "điều 105. đình chỉ hoạt động giao dịch của thành viên 1. sở giao dịch chứng khoán đình chỉ một phần "
+    },
+    {
+     "codes": [
+      "155/2020/nd-cp+106",
+      "155/2020/nđ-cp+106"
+     ],
+     "splits": [],
+     "text_head": "điều 106. hủy bỏ bắt buộc tư cách thành viên giao dịch, thành viên giao dịch đặc biệt 1. thành viên "
+    },
+    {
+     "codes": [
+      "155/2020/nd-cp+107",
+      "155/2020/nđ-cp+107"
+     ],
+     "splits": [],
+     "text_head": "điều 107. quy định chung 1. báo cáo tài chính của tổ chức đăng ký niêm yết phải tuân thủ các quy địn"
+    },
+    {
+     "codes": [
+      "155/2020/nd-cp+108",
+      "155/2020/nđ-cp+108"
+     ],
+     "splits": [],
+     "text_head": "điều 108. phân bảng niêm yết chứng khoán chứng khoán niêm yết được tổ chức phân bảng theo các khu vự"
+    },
+    {
+     "codes": [
+      "155/2020/nd-cp+109",
+      "155/2020/nđ-cp+109"
+     ],
+     "splits": [],
+     "text_head": "điều 109. điều kiện niêm yết cổ phiếu 1. điều kiện niêm yết cổ phiếu a) là công ty cổ phần có vốn đi"
+    },
+    {
+     "codes": [
+      "09/2014/ttlt-btp-tandtc-vksndtc-btc+11",
+      "09/2014/ttlt-btp-tandtc-vksndtc+11"
+     ],
+     "splits": [],
+     "text_head": "điều 11. biểu mẫu nghiệp vụ của văn phòng thừa phát lại 1. ban hành 113 biểu mẫu nghiệp vụ của văn p"
+    },
+    {
+     "codes": [
+      "24/2020/nd-cp+11",
+      "24/2020/nđ-cp+11"
+     ],
+     "splits": [
+      "train_pos"
+     ],
+     "text_head": "điều 11. chi sàng lọc, phát hiện sớm yếu tố nguy cơ đối với sức khỏe của người uống rượu, bia; người"
+    },
+    {
+     "codes": [
+      "19/2019/nđ-cp+11",
+      "19/2019/nđ+11"
+     ],
+     "splits": [],
+     "text_head": "điều 11. chấm dứt dây họ 1. dây họ chấm dứt khi thuộc một trong các trường hợp sau đây: a) theo thoả"
+    },
+    {
+     "codes": [
+      "02/2014/tt-ttcp+11",
+      "78/2013/tt-bqp+11"
+     ],
+     "splits": [],
+     "text_head": "điều 11. hiệu lực thi hành thông tư này có hiệu lực thi hành sau 45 ngày, kể từ ngày ký."
+    }
+   ],
+   "note": "identical after NFC+casefold+whitespace"
+  }
+ },
+ "verdicts": [
+  {
+   "flag": "DEV_OVERLAP",
+   "detail": "Some dev and train queries refer to the same clauses. Selection scores may be optimistic. Report unseen laws separately.",
+   "severity": "warning"
+  },
+  {
+   "flag": "TEXT_DUP",
+   "detail": "4 raw-identical passage groups span 2+ splits",
+   "severity": "warning"
+  }
+ ],
+ "ok": true
+}

@@ -1,0 +1,25 @@
+{
+  "last_step": 273,
+  "tensors": 48,
+  "trainable_parameters": 147456,
+  "fallback_step": 240,
+  "verified": {
+    "best.json": "e2d454243cf5fe58b8af2d58de9d28a0c58f1d3a36d50dc8d5f588becc5b6f9b",
+    "history.json": "61f542f33aac77c70889498f5785ce0e9d62d032a2fc832b1aa8a850137873a6",
+    "step-000240.pt": "94c5cc2fe8ffdf22747fc11b6306355b5eed4bd03e80d3537fbdd1470ef3e3b4",
+    "step-000240.sha256": "e3220beb1bf7b2cc942a6e957d53ecdcfcd0606b14a82e5589a7150c6703449f",
+    "step-000260.pt": "c76cbefb40c518971c32807b67d359e4bb4985766c56e7192f6607e02b51e56c",
+    "step-000260.sha256": "3ad54cd8ce5bd8fb4cef7d60115529afcbe53565090aef5dda75168db6014206",
+    "step-000273.pt": "5dc28ef1bf0edc257f94ce36a77331fc89b76c9f5661da72bad08d3691388fce",
+    "step-000273.sha256": "612d0e2c8ae0fa19697171f4a4b6abf441b1e136189e225631518345220be47e",
+    "adapter-182\\adapter_config.json": "54daf75a756662ca3d5a809bfa11e3e26649f92290171f973663f42f6de7a68f",
+    "adapter-182\\adapter_model.safetensors": "69151b5785d3bbc21d1cd3986b3a5b8f468aada41cae9e43b4f62685f694a4c9",
+    "adapter-182\\README.md": "97492074d11ac547e55e998fa54596023f6011c081965bc5aaa308f165a85639",
+    "adapter-273\\adapter_config.json": "54daf75a756662ca3d5a809bfa11e3e26649f92290171f973663f42f6de7a68f",
+    "adapter-273\\adapter_model.safetensors": "d2e033fc992a4afe2582dab9c4ad8b6a82cea58380d0773eeec1128bcea3bbd7",
+    "adapter-273\\README.md": "97492074d11ac547e55e998fa54596023f6011c081965bc5aaa308f165a85639",
+    "adapter-91\\adapter_config.json": "54daf75a756662ca3d5a809bfa11e3e26649f92290171f973663f42f6de7a68f",
+    "adapter-91\\adapter_model.safetensors": "f181c131525ace37dabfa93363f63d3dd92660460ef0228053e5973e39f73e84",
+    "adapter-91\\README.md": "97492074d11ac547e55e998fa54596023f6011c081965bc5aaa308f165a85639"
+  }
+}

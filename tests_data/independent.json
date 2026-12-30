@@ -1,0 +1,202 @@
+[
+  {
+    "q": "Khi đăng ký họ tên cho con, bố mẹ có thể thỏa thuận chọn họ của mẹ không?",
+    "key": "95942_26",
+    "difficulty": "standard"
+  },
+  {
+    "q": "Tôi có quyền yêu cầu tòa án bác bỏ thông tin làm tổn hại danh dự của mình không?",
+    "key": "95942_34",
+    "difficulty": "standard"
+  },
+  {
+    "q": "Theo Bộ luật Dân sự, quyền sở hữu tài sản bao gồm những quyền nào?",
+    "key": "95942_158",
+    "difficulty": "standard"
+  },
+  {
+    "q": "Con nuôi nằm ở hàng thừa kế thứ mấy khi chia theo pháp luật?",
+    "key": "95942_651",
+    "difficulty": "standard"
+  },
+  {
+    "q": "Ai được yêu cầu tòa áp dụng biện pháp khẩn cấp tạm thời trong vụ án dân sự?",
+    "key": "96115_111",
+    "difficulty": "standard"
+  },
+  {
+    "q": "Thời hạn chuẩn bị xét xử vụ án dân sự thông thường được quy định ra sao?",
+    "key": "96115_203",
+    "difficulty": "standard"
+  },
+  {
+    "q": "Theo Bộ luật Lao động, tiền lương có bao gồm phụ cấp và các khoản bổ sung không?",
+    "key": "139264_90",
+    "difficulty": "standard"
+  },
+  {
+    "q": "Từ bao nhiêu nhân viên thì công ty phải có nội quy lao động bằng văn bản?",
+    "key": "139264_118",
+    "difficulty": "standard"
+  },
+  {
+    "q": "Doanh nghiệp phải tổ chức khám sức khỏe định kỳ cho công nhân làm nghề độc hại bao lâu một lần?",
+    "key": "70811_21",
+    "difficulty": "standard"
+  },
+  {
+    "q": "Cổng thông tin quốc gia hỗ trợ doanh nghiệp nhỏ và vừa phải công bố những loại thông tin gì?",
+    "key": "128706_14",
+    "difficulty": "standard"
+  },
+  {
+    "q": "Mỗi khi trời mưa, nước trên mái nhà hàng xóm đổ thẳng sang sân tôi. Ai phải lắp máng dẫn?",
+    "key": "95942_250",
+    "difficulty": "hard"
+  },
+  {
+    "q": "Hai bên đổi xe cho nhau mà xe tôi đắt hơn, không bàn chuyện bù tiền thì có phải trả phần chênh lệch không?",
+    "key": "95942_456",
+    "difficulty": "hard"
+  },
+  {
+    "q": "Tôi ở xa, có thể viết giấy ủy quyền nhờ chị ruột thay mình ra tòa ly hôn được không?",
+    "key": "96115_85",
+    "difficulty": "hard"
+  },
+  {
+    "q": "Tôi nộp email bằng tiếng Anh làm chứng cứ cho tòa dân sự, bản dịch kèm theo cần thủ tục gì?",
+    "key": "96115_96",
+    "difficulty": "hard"
+  },
+  {
+    "q": "Công ty chỉ gửi hợp đồng lao động dưới dạng thông điệp dữ liệu, vậy có giá trị như ký giấy không?",
+    "key": "139264_14",
+    "difficulty": "hard"
+  },
+  {
+    "q": "Bị quấy rối tình dục tại chỗ làm, tôi muốn tự chấm dứt hợp đồng ngay mà không báo trước có được không?",
+    "key": "139264_35",
+    "difficulty": "hard"
+  },
+  {
+    "q": "Tôi vừa thôi việc còn dư bốn ngày phép năm, có được công ty trả tiền cho những ngày đó không?",
+    "key": "139264_113",
+    "difficulty": "hard"
+  },
+  {
+    "q": "Tôi chỉ mắc một lỗi ở xưởng mà quản lý muốn áp hai hình thức kỷ luật lao động cùng lúc, có được phép không?",
+    "key": "139264_122",
+    "difficulty": "hard"
+  },
+  {
+    "q": "Tôi bị ngã xe trên đường từ nhà tới xưởng, tuyến đường và thời gian đi lại ảnh hưởng thế nào đến điều kiện hưởng chế độ tai nạn lao động?",
+    "key": "70811_45",
+    "difficulty": "hard"
+  },
+  {
+    "q": "Đi xuất khẩu lao động qua doanh nghiệp dịch vụ, khoản tiền ký quỹ gửi tại ngân hàng phải đứng tên ai?",
+    "key": "146643_25",
+    "difficulty": "hard"
+  },
+  {
+    "q": "Dự báo nhiệt độ ở Sa Pa vào cuối tuần này thế nào?",
+    "key": null,
+    "difficulty": "standard"
+  },
+  {
+    "q": "Tôi nên chọn loại đất nào để trồng xương rồng trong nhà?",
+    "key": null,
+    "difficulty": "standard"
+  },
+  {
+    "q": "Vì sao nước biển có vị mặn?",
+    "key": null,
+    "difficulty": "standard"
+  },
+  {
+    "q": "Gợi ý cho tôi thực đơn ăn chay trong ba ngày.",
+    "key": null,
+    "difficulty": "standard"
+  },
+  {
+    "q": "Đổi một trăm đô Mỹ sang yên Nhật theo tỷ giá hôm nay được bao nhiêu?",
+    "key": null,
+    "difficulty": "standard"
+  },
+  {
+    "q": "Cách thay mặt kính đồng hồ đeo tay tại nhà?",
+    "key": null,
+    "difficulty": "standard"
+  },
+  {
+    "q": "Cho tôi lịch thi đấu của đội tuyển bóng đá Việt Nam tháng tới.",
+    "key": null,
+    "difficulty": "standard"
+  },
+  {
+    "q": "Viết một đoạn thơ lục bát về mùa thu Hà Nội.",
+    "key": null,
+    "difficulty": "standard"
+  },
+  {
+    "q": "Hướng dẫn ghép hai ảnh trên điện thoại Android.",
+    "key": null,
+    "difficulty": "standard"
+  },
+  {
+    "q": "Làm sao phân biệt sao Kim và sao Mộc trên bầu trời đêm?",
+    "key": null,
+    "difficulty": "standard"
+  },
+  {
+    "q": "Viết công thức Excel tính tổng tiền lương của các nhân viên được tô màu xanh.",
+    "key": null,
+    "difficulty": "hard"
+  },
+  {
+    "q": "Dịch cụm từ hợp đồng lao động không xác định thời hạn sang tiếng Hàn.",
+    "key": null,
+    "difficulty": "hard"
+  },
+  {
+    "q": "Tạo câu lệnh SQL đếm số doanh nghiệp nhỏ và vừa theo từng tỉnh.",
+    "key": null,
+    "difficulty": "hard"
+  },
+  {
+    "q": "Trong Word, làm sao tự đánh số điều và khoản cho mẫu văn bản pháp luật?",
+    "key": null,
+    "difficulty": "hard"
+  },
+  {
+    "q": "Vẽ biểu đồ tròn về chi phí bảo hiểm xã hội bằng Python như thế nào?",
+    "key": null,
+    "difficulty": "hard"
+  },
+  {
+    "q": "Thiết kế giúp tôi logo cho công ty cổ phần kinh doanh bất động sản.",
+    "key": null,
+    "difficulty": "hard"
+  },
+  {
+    "q": "Muốn đổi phông chữ toàn bộ bản án dân sự trong LibreOffice thì dùng phím tắt nào?",
+    "key": null,
+    "difficulty": "hard"
+  },
+  {
+    "q": "Làm sao chuyển thư mục chứa hóa đơn thuế giá trị gia tăng từ máy tính cũ sang ổ cứng mới?",
+    "key": null,
+    "difficulty": "hard"
+  },
+  {
+    "q": "Soạn lời chúc mừng đồng nghiệp trở lại công ty sau thời gian nghỉ thai sản.",
+    "key": null,
+    "difficulty": "hard"
+  },
+  {
+    "q": "Tôi quên mật khẩu mở tệp PDF bảng chấm công, Adobe Reader có chỗ nào nhập gợi ý không?",
+    "key": null,
+    "difficulty": "hard"
+  }
+]

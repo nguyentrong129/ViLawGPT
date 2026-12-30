@@ -1,0 +1,70 @@
+{
+  "counts": {
+    "test": {
+      "distinct_articles": 58,
+      "parent_laws": 51,
+      "positive_pairs": 70,
+      "queries": 70
+    },
+    "train": {
+      "distinct_articles": 1562,
+      "parent_laws": 587,
+      "positive_pairs": 2237,
+      "queries": 2168
+    },
+    "validation": {
+      "distinct_articles": 204,
+      "parent_laws": 71,
+      "positive_pairs": 243,
+      "queries": 240
+    }
+  },
+  "grouping": "Connected parent laws and text pairs with token trigram Jaccard >= 0.90 after NFC, casefold, punctuation and whitespace folding. Hash-ordered whole groups fill 240 validation slots.",
+  "hard_negatives": {
+    "count": 2168,
+    "distinct_articles": 886,
+    "source": "BM25 over new train positives only, excluding all labeled positives and similar articles per query"
+  },
+  "output": "local_runs/retrieval/by_law/",
+  "overlap_including_negatives": {
+    "train_vs_test": {
+      "article_id": 0,
+      "article_text": 0,
+      "parent_law": 0,
+      "query_id": 0,
+      "query_text": 0,
+      "similar_articles": 0,
+      "similar_queries": 0
+    },
+    "train_vs_validation": {
+      "article_id": 0,
+      "article_text": 0,
+      "parent_law": 0,
+      "query_id": 0,
+      "query_text": 0,
+      "similar_articles": 0,
+      "similar_queries": 0
+    },
+    "validation_vs_test": {
+      "article_id": 0,
+      "article_text": 0,
+      "parent_law": 0,
+      "query_id": 0,
+      "query_text": 0,
+      "similar_articles": 0,
+      "similar_queries": 0
+    }
+  },
+  "passages_sha256": "6f2b8e9e936bfcc59a4f3a4a96746b5a6e9553059782a29a241b7f6a72138c8e",
+  "purpose": "Secondary split for future training from base weights. No model scores used.",
+  "quarantined_from_original_train_pool": 0,
+  "sha256": {
+    "blind/questions.json": "5d7d6363c3eeb05da1157023401be39b40f84e73b149533c37bb2e050fe5a488",
+    "gold/gold.json": "80cf4e14b1d1da1707f8dfc82dd24a787ef0c39f6040fd98e69d245e1f6735c3",
+    "input/dev.json": "4b5e28a6784c28b8b2e2d10e739176a603ed736b03ab0113596688053babbcae",
+    "input/learn.json": "0f547f51118f1baabe63fbe182dfb29e35c1961863a46e88d07091f1f81cfd70"
+  },
+  "source": "local_runs/retrieval/",
+  "source_lock_sha256": "87f70116c3c19f0eafedf7af90d4c828f2636b1bbfb0e27e8b278760ed949a46",
+  "test_origin": "Previously inspected 70 queries with all parent laws absent from original train and validation labels and train negatives."
+}

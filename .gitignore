@@ -9,6 +9,10 @@ __pycache__/
 # Virtual Environment
 # =========================
 venv/
+.venv/
+.models/
+.ruff_cache/
+local_runs/
 .env/
 
 # =========================
@@ -85,3 +89,13 @@ outputs/submission.zip
 # =========================
 *.tmp
 *.bak
+
+# Local competition artifacts
+data_pipeline/data/processed/*.npy
+data_pipeline/data/processed/*.faiss
+data_pipeline/data/processed/results.json
+data_pipeline/data/processed/embeddings_done_idx.txt
+data_pipeline/data/processed/vilaw_keys.json
+data_pipeline/data/test_queries.json
+data_pipeline/data/supplement/*.npz
+data_pipeline/data/expanded/*.npz

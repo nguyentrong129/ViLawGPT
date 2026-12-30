@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ViLawGPT • Tra cứu &amp; so sánh pháp luật Việt Nam</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="scale" viewBox="0 0 32 32"><path d="M16 4v23M8 27h16M3 9l13-2 13 2M7 9l-5 10h10L7 9zm18 0-5 10h10L25 9zM2 19q5 7 10 0m8 0q5 7 10 0"/><circle cx="16" cy="5" r="2"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="columns" viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></symbol>
+</defs></svg>
+<header>
+<div class="brand"><svg><use href="#scale"/></svg>ViLaw<span>GPT</span></div>
+<nav><button id="about"><svg><use href="#book"/></svg>Kho văn bản</button><button class="new"><svg><use href="#plus"/></svg>Tra cứu mới</button></nav>
+</header>
+<main id="main">
+<div id="welcome">
+<div class="eyebrow"><i></i> TRA CỨU PHÁP LUẬT VIỆT NAM</div>
+<h1>Bạn muốn tìm hiểu<br><em>điều luật nào?</em></h1>
+<p>Đặt câu hỏi bằng tiếng Việt để tìm điều khoản liên quan, đọc nguyên văn hoặc so sánh song song các phương pháp truy xuất.</p>
+</div>
+<form id="form">
+<textarea id="question" aria-label="Câu hỏi pháp luật" required minlength="3" maxlength="650" rows="2" placeholder="Ví dụ, thời gian thử việc tối đa là bao lâu?"></textarea>
+<div class="flex form-bar">
+<span id="counter">0 / 650</span>
+<div class="actions">
+<button id="compare-btn" type="button"><svg><use href="#columns"/></svg>So sánh song song</button>
+<button id="ask" type="submit">Tra cứu <svg><use href="#arrow"/></svg></button>
+</div>
+</div>
+</form>
+<div id="state" role="status" aria-live="polite"></div>
+<div id="suggest">
+<div class="label">CÂU HỎI GỢI Ý</div><div class="grid"></div>
+</div>
+<div id="answers" hidden>
+<div class="flex"><div class="label" id="mode"></div><button id="copy">Sao chép trích dẫn</button></div>
+<h2 id="heading"></h2><div id="answer"></div>
+<div class="label" id="refs"></div><div id="sources"></div>
+</div>
+<section id="compare" hidden aria-label="So sánh song song các phương pháp truy xuất">
+<div class="flex compare-top">
+<div>
+<div class="label">SO SÁNH SONG SONG</div>
+<h2 id="compare-heading">Kết quả đối chiếu truy xuất</h2>
+</div>
+<button id="compare-back" type="button" class="ghost">Tra cứu đơn</button>
+</div>
+<p id="compare-note" class="note" hidden></p>
+<div id="compare-error" class="cmp-alert cmp-error" role="alert" hidden></div>
+<div id="compare-grid"></div>
+</section>
+<section id="history" hidden><div class="flex"><div class="label">VỪA TRA CỨU</div><button id="clear">Xóa lịch sử</button></div><div id="recent"></div></section>
+</main>
+<footer><span id="numbers">ViLawGPT · R2AI</span><span>Dữ liệu lưu trữ · Cần kiểm tra hiệu lực tại nguồn chính thức trước khi áp dụng.</span></footer>
+<dialog id="info"><div class="flex"><h2>Kho văn bản R2AI</h2><button id="close">Đóng</button></div>
+<p id="summary"></p><p>Hệ thống tìm kiếm theo ngữ nghĩa bằng E5 và FAISS, kết hợp từ khóa và số điều. Bạn có thể bấm “So sánh song song” để đối chiếu thứ hạng, nguồn, trích đoạn và thời gian phản hồi của từng phương pháp. Mỗi câu hỏi được xử lý độc lập. Lịch sử chỉ tồn tại trong trang này.</p>
+<p id="privacy"></p><p>Đây là công cụ tra cứu tài liệu. Kho có thể thiếu các sửa đổi hoặc văn bản mới. Nội dung không thay thế tư vấn pháp lý.</p>
+<a href="/docs" target="_blank" rel="noopener">Tài liệu API ↗</a></dialog>
+<script src="/app.js" defer></script></body></html>

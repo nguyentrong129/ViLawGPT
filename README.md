@@ -1,154 +1,68 @@
 # ViLawGPT
 
-Hệ thống hỏi-đáp pháp luật Việt Nam dựa trên RAG (Retrieval-Augmented Generation).  
-Dữ liệu được thu thập từ [vbpl.vn](https://vbpl.vn) — cổng văn bản pháp luật quốc gia.
+Tra cứu điều luật Việt Nam bằng tiếng Việt tự nhiên hoặc số hiệu văn bản. Bản cục bộ trả về trích đoạn, số điều, tên văn bản và liên kết VBPL để người đọc kiểm tra.
 
----
+[Notebook](notebooks/ViLaw.ipynb) · [Bàn giao](results/BAN_GIAO.md) · [Cấu trúc thư mục](docs/CAU_TRUC.md) · [Hướng dẫn chạy](docs/RUN-LOCAL.md) · [Slide](docs/slides/slide.pdf)
 
-## Cấu trúc dự án
+[Huấn luyện E5 bằng LoRA trên Kaggle](docs/KAGGLE-V3.md) · [Nguồn đánh giá](docs/NGUON_DANH_GIA.md)
 
-```
-ViLawGPT/
-├── data_pipeline/      # Thu thập, xử lý và xây dựng corpus văn bản pháp luật
-└── backend/            # RAG pipeline + API server (FastAPI)
-```
+## Đánh giá trên 61.425 mục
 
----
+Chấm 764 câu hỏi chưa dùng để huấn luyện hoặc chọn checkpoint. Loại 24 mã trùng giữa train và test trước khi chia dữ liệu. Mỗi câu có thể có nhiều điều liên quan. Recall là trung bình theo câu, độ trễ tính bằng ms sau khi nạp mô hình và dựng chỉ mục.
 
-## data_pipeline
+| Phương pháp | Recall@1 | Recall@3 | Recall@5 | MRR@5 | nDCG@5 | p50 | p95 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| BM25 CPU | 0,4084 | 0,6047 | 0,6760 | 0,5137 | 0,5541 | 8,33 | 11,38 |
+| E5-small gốc | 0,4548 | 0,6649 | 0,7565 | 0,5691 | 0,6153 | 10,38 | 11,49 |
+| E5-small LoRA | 0,5281 | 0,6990 | 0,7624 | 0,6214 | 0,6560 | 10,28 | 11,43 |
+| LoRA + Cross-Encoder | 0,4804 | 0,6558 | 0,7251 | 0,5779 | 0,6141 | 39,95 | 55,79 |
 
-Module thu thập và chuẩn bị dữ liệu từ vbpl.vn.  
-Kết quả đầu ra là file `data/articles.json` — corpus các điều luật sẵn sàng để đưa vào RAG.
+Chênh lệch MRR@5 so với E5 gốc, khoảng tin cậy 95% từ 2.000 lần lấy mẫu lại theo cặp câu hỏi
 
-### Kiến trúc
+- LoRA đạt mức thay đổi 0,0523, từ 0,0328 đến 0,0730.
+- LoRA và Cross-Encoder đạt mức thay đổi 0,0087, từ -0,0136 đến 0,0303.
 
-```
-data_pipeline/
-├── crawlers/
-│   ├── vbpl_crawler.py       # Crawl HTML thô từng văn bản qua Playwright
-│   ├── vbpl_processor.py     # Parse HTML → JSON chuẩn hoá (metadata + nội dung)
-│   └── vbpl_catalog.py       # Tạo catalog.json — index nhẹ cho toàn bộ văn bản
-├── parsers/
-│   ├── article_parser.py     # Tách từng Điều từ HTML full-text
-│   └── build_articles.py     # Script tạo articles.json từ toàn bộ tài liệu
-├── builders/
-│   └── article_corpus_builder.py  # Ghép header văn bản + nội dung điều thành corpus
-├── repositories/
-│   └── document_repository.py     # Load / iterate VbplDocument từ processed JSON
-├── models/
-│   ├── document.py           # Dataclass VbplDocument
-│   └── article.py            # Dataclass Article (một Điều luật)
-├── services/
-│   └── catalog_service.py    # Query catalog: get / search / stats
-├── utils/
-│   └── logger.py             # Logger dùng chung cho toàn pipeline
-├── data/
-│   ├── raw/json/             # ⚠️ Không track git — HTML thô crawl về (~150 MB)
-│   ├── processed/json/       # JSON chuẩn hoá sau bước processor
-│   ├── catalog.json          # Index metadata toàn bộ văn bản
-│   └── articles.json         # Corpus điều luật — đầu vào cho RAG
-├── run_pipeline.py           # Chạy toàn bộ pipeline 4 bước
-└── requirements.txt
+Đây là kết quả truy xuất trên bản chia riêng từ GreenNode, không đo chất lượng tư vấn pháp luật hay điểm thi chính thức. Độ trễ của Cross-Encoder tính cả bước tìm kiếm LoRA. BM25 chạy trên CPU và ba cấu hình còn lại chạy trên GPU.
+
+**E5-small LoRA đạt điểm cao nhất trên tập này.** Recall@1 tăng 7,33 điểm phần trăm và MRR@5 tăng 0,0523 so với E5 gốc. Xếp hạng lại bằng Cross-Encoder làm MRR@5 giảm từ 0,6214 xuống 0,5779, đồng thời tăng trung vị độ trễ từ 10,28 lên 39,95 ms. Kết quả trên kho cục bộ nhỏ khác với phép đo này.
+
+[Kết quả chi tiết](results/gpu_metrics.json)
+
+## Chạy trên Windows
+
+Mở PowerShell trong thư mục ViLawGPT. Cần Python 3.12, uv và bộ dữ liệu, chỉ mục của dự án. Lần đầu cần Internet nếu chưa lưu E5.
+
+```powershell
+.\Start-ViLaw.ps1
 ```
 
-### Luồng xử lý
+Mở [giao diện](http://127.0.0.1:8787/) hoặc [tài liệu API](http://127.0.0.1:8787/docs). Thử “Khoản 2 Điều 25 BLLĐ” và “Điều 1 của 68/2025/QH15”. Nhấn Ctrl+C để dừng. Không cần khóa API cho chế độ trích văn bản.
 
-```
-vbpl.vn
-   │
-   ▼
-[1] vbpl_crawler.py        → data/raw/json/{id}.json       (HTML thô 3 tab)
-   │
-   ▼
-[2] vbpl_processor.py      → data/processed/json/{id}.json (metadata + content chuẩn hoá)
-   │
-   ▼
-[3] vbpl_catalog.py        → data/catalog.json              (index nhẹ)
-   │
-   ▼
-[4] build_articles.py      → data/articles.json             (corpus điều luật cho RAG)
-```
+## Kiến trúc
 
-### Cài đặt
-
-```bash
-cd data_pipeline
-pip install -r requirements.txt
-
-# Cài Playwright và Chromium (chỉ cần 1 lần)
-pip install playwright
-playwright install chromium
+```mermaid
+flowchart TD
+    Q[Câu hỏi] --> N[Chuẩn hóa từ viết tắt]
+    N --> D{Có số hiệu và số điều?}
+    D -->|Có| K[Tra khóa văn bản và điều]
+    D -->|Không| E[E5 đa ngôn ngữ trên CPU]
+    E --> F[FAISS 768 chiều]
+    F --> R[Xếp hạng theo ngữ nghĩa, từ khóa và tiêu đề]
+    R --> S[Kiểm tra nguồn và chọn khoản]
+    K --> S
+    S --> T[Trích đoạn và liên kết VBPL hoặc từ chối]
 ```
 
-### Chạy từng bước
+Bộ gốc có 2.552 mục. Bản mới nối 64 vector vào RAM khi khởi động, tổng cộng 2.616 mục thuộc 36 mã hồ sơ. Một số mục chỉ có tiêu đề. Trạng thái hiệu lực phản ánh thời điểm thu thập. Hãy kiểm tra văn bản hiện hành trước khi sử dụng.
 
-> Chạy tất cả lệnh từ thư mục `data_pipeline/`.
+## Đánh giá truy xuất trên web cục bộ
 
-**Bước 1 — Crawl văn bản từ vbpl.vn**
+| Cấu hình | Hit@1 | Hit@3 | MRR@5 | Từ chối đúng |
+|---|---:|---:|---:|---:|
+| Bản gốc | 27/30 | 30/30 | 0,950 | 5/5 |
+| BM25 toàn văn thử nghiệm | 25/30 | 30/30 | 0,911 | 5/5 |
+| Bản cục bộ hiện tại | 27/30 | 30/30 | 0,950 | 5/5 |
 
-```bash
-python -m crawlers.vbpl_crawler
-```
+Bộ kiểm tra nội bộ do nhóm tự biên soạn từ kho, mỗi câu có tối đa một điều tham chiếu. Chưa có điểm thi chính thức hoặc kiểm định chất lượng tư vấn. [Xem chi tiết từng câu](results/retrieval.json).
 
-- Dùng Playwright mở trình duyệt Chromium (không headless) để crawl 3 tab của từng văn bản: `toan-van`, `thuoc-tinh`, `luoc-do`.
-- Danh sách document ID cần crawl được khai báo trong `DOCUMENT_IDS` ở đầu file.
-- Kết quả lưu vào `data/raw/json/{id}.json`.
-
-> Để thêm văn bản mới, thêm ID vào danh sách `DOCUMENT_IDS` trong `crawlers/vbpl_crawler.py`.
-
-**Bước 2 — Xử lý HTML thô**
-
-```bash
-python -m crawlers.vbpl_processor
-```
-
-- Parse HTML bằng BeautifulSoup, trích xuất metadata (số hiệu, ngày ban hành, cơ quan ban hành, ...) và đếm quan hệ văn bản (tác động / được tác động).
-- Kết quả lưu vào `data/processed/json/{id}.json`.
-
-**Bước 3 — Xây dựng catalog**
-
-```bash
-python -m crawlers.vbpl_catalog
-```
-
-- Đọc toàn bộ file trong `data/processed/json/` và tạo một file index nhẹ `data/catalog.json` để tra cứu nhanh.
-
-**Bước 4 — Tạo corpus điều luật**
-
-```bash
-python -m parsers.build_articles
-```
-
-- Tách từng Điều từ HTML full-text dựa vào class CSS `prov-article`.
-- Ghép header văn bản (số hiệu + tên) với nội dung từng Điều.
-- Kết quả là `data/articles.json` — dict dạng `{doc_id}_{dieu_id} → text`.
-
-**Chạy toàn bộ pipeline 1 lệnh**
-
-```bash
-python run_pipeline.py
-```
-
-### Văn bản đang có trong corpus
-
-| Nhóm | Văn bản |
-|------|---------|
-| Luật Doanh nghiệp | Luật DN 2020 và các sửa đổi |
-| Bộ luật Lao động | BLLĐ 2019 và các nghị định liên quan |
-| Bộ luật Dân sự | BLDS 2015 và các sửa đổi |
-| Luật Thuế GTGT | Luật 2024 và các văn bản hướng dẫn |
-| Luật Thuế TNDN | Luật hiện hành |
-| Luật Thuế TNCN | Luật hiện hành và các sửa đổi |
-| Hỗ trợ DNNVV | Luật hỗ trợ doanh nghiệp nhỏ và vừa |
-
-### Lưu ý
-
-- `data/raw/json/` **không được track trên git** vì quá nặng (~150 MB). Cần chạy lại bước 1 để tái tạo.
-- Log được ghi vào `crawler.log` và `catalog.log` trong thư mục `data_pipeline/`.
-- Nếu một document bị lỗi khi crawl, pipeline sẽ log exception và tiếp tục các document còn lại — không dừng toàn bộ.
-
----
-
-## backend
-
-*(Tài liệu đang cập nhật)*
+Bản [R2AI gốc](docs/README-R2AI.md) mô tả cả luồng thử nghiệm GPU và cấu hình lịch sử. Dùng hướng dẫn cục bộ ở trên để chạy phiên bản này.

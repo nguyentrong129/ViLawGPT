@@ -32,7 +32,15 @@ DOCUMENT_IDS = [
     28058, 30638, 25787, 187379, 76719, 37590, 108205,
 
     # Luật Hỗ trợ doanh nghiệp nhỏ và vừa
-    158783, 158782
+    158783, 158782,
+    # Luật Quản lý thuế 38/2019/QH14
+    136036,
+
+    # Luật Sở hữu trí tuệ 50/2005/QH11
+    16748,
+
+    # Luật Phá sản 51/2014/QH13
+    36869,
 ]
 
 OUTPUT_DIR = Path("data/raw/json")

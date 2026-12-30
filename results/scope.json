@@ -1,0 +1,506 @@
+{
+  "sha256": "ab25bf441042cad977e7d4f3109ff790c8b5604a676b710243006c4225430003",
+  "engine": "Engine()",
+  "n_indexed": 2623,
+  "overall": {
+    "n_in_scope": 20,
+    "n_out_of_scope": 20,
+    "hits": {
+      "1": 13,
+      "3": 18,
+      "5": 19
+    },
+    "hit_rate": {
+      "1": 0.65,
+      "3": 0.9,
+      "5": 0.95
+    },
+    "mrr5": 0.7625,
+    "in_scope_refused": 0,
+    "out_of_scope_refused": 20,
+    "out_of_scope_refusal_rate": 1.0,
+    "out_of_scope_answered": 0
+  },
+  "by_difficulty": {
+    "standard": {
+      "n_in_scope": 10,
+      "n_out_of_scope": 10,
+      "hits": {
+        "1": 7,
+        "3": 10,
+        "5": 10
+      },
+      "hit_rate": {
+        "1": 0.7,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "mrr5": 0.8166666666666667,
+      "in_scope_refused": 0,
+      "out_of_scope_refused": 10,
+      "out_of_scope_refusal_rate": 1.0,
+      "out_of_scope_answered": 0
+    },
+    "hard": {
+      "n_in_scope": 10,
+      "n_out_of_scope": 10,
+      "hits": {
+        "1": 6,
+        "3": 8,
+        "5": 9
+      },
+      "hit_rate": {
+        "1": 0.6,
+        "3": 0.8,
+        "5": 0.9
+      },
+      "mrr5": 0.7083333333333333,
+      "in_scope_refused": 0,
+      "out_of_scope_refused": 10,
+      "out_of_scope_refusal_rate": 1.0,
+      "out_of_scope_answered": 0
+    }
+  },
+  "rows": [
+    {
+      "id": 1,
+      "difficulty": "standard",
+      "in_scope": true,
+      "rank": 1,
+      "refused": false,
+      "found": [
+        "95942_26",
+        "95942_27",
+        "95942_28",
+        "95942_29",
+        "142847_41"
+      ]
+    },
+    {
+      "id": 2,
+      "difficulty": "standard",
+      "in_scope": true,
+      "rank": 1,
+      "refused": false,
+      "found": [
+        "95942_34",
+        "96115_78",
+        "96115_4",
+        "96115_199",
+        "96115_362"
+      ]
+    },
+    {
+      "id": 3,
+      "difficulty": "standard",
+      "in_scope": true,
+      "rank": 1,
+      "refused": false,
+      "found": [
+        "95942_158",
+        "95942_221",
+        "95942_678",
+        "95942_115",
+        "95942_223"
+      ]
+    },
+    {
+      "id": 4,
+      "difficulty": "standard",
+      "in_scope": true,
+      "rank": 1,
+      "refused": false,
+      "found": [
+        "95942_651",
+        "95942_660",
+        "95942_662",
+        "95942_644",
+        "95942_655"
+      ]
+    },
+    {
+      "id": 5,
+      "difficulty": "standard",
+      "in_scope": true,
+      "rank": 1,
+      "refused": false,
+      "found": [
+        "96115_111",
+        "96115_134",
+        "96115_133",
+        "96115_138",
+        "96115_140"
+      ]
+    },
+    {
+      "id": 6,
+      "difficulty": "standard",
+      "in_scope": true,
+      "rank": 3,
+      "refused": false,
+      "found": [
+        "96115_323",
+        "96115_286",
+        "96115_203",
+        "96115_373",
+        "96115_366"
+      ]
+    },
+    {
+      "id": 7,
+      "difficulty": "standard",
+      "in_scope": true,
+      "rank": 1,
+      "refused": false,
+      "found": [
+        "139264_90",
+        "139264_103",
+        "139264_98",
+        "139264_219",
+        "139264_92"
+      ]
+    },
+    {
+      "id": 8,
+      "difficulty": "standard",
+      "in_scope": true,
+      "rank": 2,
+      "refused": false,
+      "found": [
+        "139264_121",
+        "139264_118",
+        "152668_69",
+        "139264_120",
+        "139264_119"
+      ]
+    },
+    {
+      "id": 9,
+      "difficulty": "standard",
+      "in_scope": true,
+      "rank": 1,
+      "refused": false,
+      "found": [
+        "70811_21",
+        "70811_26",
+        "70811_22",
+        "70811_64",
+        "70811_18"
+      ]
+    },
+    {
+      "id": 10,
+      "difficulty": "standard",
+      "in_scope": true,
+      "rank": 3,
+      "refused": false,
+      "found": [
+        "128706_29",
+        "158783_12",
+        "128706_14",
+        "158783_10",
+        "158783_25"
+      ]
+    },
+    {
+      "id": 11,
+      "difficulty": "hard",
+      "in_scope": true,
+      "rank": 1,
+      "refused": false,
+      "found": [
+        "95942_250",
+        "95942_252",
+        "95942_253",
+        "95942_251",
+        "95942_254"
+      ]
+    },
+    {
+      "id": 12,
+      "difficulty": "hard",
+      "in_scope": true,
+      "rank": 1,
+      "refused": false,
+      "found": [
+        "95942_456",
+        "152668_9",
+        "95942_378",
+        "152668_67",
+        "95942_307"
+      ]
+    },
+    {
+      "id": 13,
+      "difficulty": "hard",
+      "in_scope": true,
+      "rank": 0,
+      "refused": false,
+      "found": [
+        "96115_29",
+        "96115_396",
+        "96115_445",
+        "95942_575",
+        "96115_397"
+      ]
+    },
+    {
+      "id": 14,
+      "difficulty": "hard",
+      "in_scope": true,
+      "rank": 1,
+      "refused": false,
+      "found": [
+        "96115_96",
+        "96115_445",
+        "96115_95",
+        "96115_434",
+        "96115_210"
+      ]
+    },
+    {
+      "id": 15,
+      "difficulty": "hard",
+      "in_scope": true,
+      "rank": 1,
+      "refused": false,
+      "found": [
+        "139264_14",
+        "142847_4",
+        "139264_13",
+        "146643_40",
+        "146643_39"
+      ]
+    },
+    {
+      "id": 16,
+      "difficulty": "hard",
+      "in_scope": true,
+      "rank": 4,
+      "refused": false,
+      "found": [
+        "152668_85",
+        "152668_84",
+        "152668_86",
+        "139264_35",
+        "139264_38"
+      ]
+    },
+    {
+      "id": 17,
+      "difficulty": "hard",
+      "in_scope": true,
+      "rank": 3,
+      "refused": false,
+      "found": [
+        "139264_46",
+        "139264_41",
+        "139264_113",
+        "152668_67",
+        "152668_8"
+      ]
+    },
+    {
+      "id": 18,
+      "difficulty": "hard",
+      "in_scope": true,
+      "rank": 1,
+      "refused": false,
+      "found": [
+        "139264_122",
+        "139264_125",
+        "152668_70",
+        "139264_124",
+        "139264_127"
+      ]
+    },
+    {
+      "id": 19,
+      "difficulty": "hard",
+      "in_scope": true,
+      "rank": 1,
+      "refused": false,
+      "found": [
+        "70811_45",
+        "70811_40",
+        "70811_46",
+        "70811_57",
+        "70811_41"
+      ]
+    },
+    {
+      "id": 20,
+      "difficulty": "hard",
+      "in_scope": true,
+      "rank": 2,
+      "refused": false,
+      "found": [
+        "146643_24",
+        "146643_25",
+        "152668_16",
+        "152668_32",
+        "152668_15"
+      ]
+    },
+    {
+      "id": 21,
+      "difficulty": "standard",
+      "in_scope": false,
+      "rank": 0,
+      "refused": true,
+      "found": []
+    },
+    {
+      "id": 22,
+      "difficulty": "standard",
+      "in_scope": false,
+      "rank": 0,
+      "refused": true,
+      "found": []
+    },
+    {
+      "id": 23,
+      "difficulty": "standard",
+      "in_scope": false,
+      "rank": 0,
+      "refused": true,
+      "found": []
+    },
+    {
+      "id": 24,
+      "difficulty": "standard",
+      "in_scope": false,
+      "rank": 0,
+      "refused": true,
+      "found": []
+    },
+    {
+      "id": 25,
+      "difficulty": "standard",
+      "in_scope": false,
+      "rank": 0,
+      "refused": true,
+      "found": []
+    },
+    {
+      "id": 26,
+      "difficulty": "standard",
+      "in_scope": false,
+      "rank": 0,
+      "refused": true,
+      "found": []
+    },
+    {
+      "id": 27,
+      "difficulty": "standard",
+      "in_scope": false,
+      "rank": 0,
+      "refused": true,
+      "found": []
+    },
+    {
+      "id": 28,
+      "difficulty": "standard",
+      "in_scope": false,
+      "rank": 0,
+      "refused": true,
+      "found": []
+    },
+    {
+      "id": 29,
+      "difficulty": "standard",
+      "in_scope": false,
+      "rank": 0,
+      "refused": true,
+      "found": []
+    },
+    {
+      "id": 30,
+      "difficulty": "standard",
+      "in_scope": false,
+      "rank": 0,
+      "refused": true,
+      "found": []
+    },
+    {
+      "id": 31,
+      "difficulty": "hard",
+      "in_scope": false,
+      "rank": 0,
+      "refused": true,
+      "found": []
+    },
+    {
+      "id": 32,
+      "difficulty": "hard",
+      "in_scope": false,
+      "rank": 0,
+      "refused": true,
+      "found": []
+    },
+    {
+      "id": 33,
+      "difficulty": "hard",
+      "in_scope": false,
+      "rank": 0,
+      "refused": true,
+      "found": []
+    },
+    {
+      "id": 34,
+      "difficulty": "hard",
+      "in_scope": false,
+      "rank": 0,
+      "refused": true,
+      "found": []
+    },
+    {
+      "id": 35,
+      "difficulty": "hard",
+      "in_scope": false,
+      "rank": 0,
+      "refused": true,
+      "found": []
+    },
+    {
+      "id": 36,
+      "difficulty": "hard",
+      "in_scope": false,
+      "rank": 0,
+      "refused": true,
+      "found": []
+    },
+    {
+      "id": 37,
+      "difficulty": "hard",
+      "in_scope": false,
+      "rank": 0,
+      "refused": true,
+      "found": []
+    },
+    {
+      "id": 38,
+      "difficulty": "hard",
+      "in_scope": false,
+      "rank": 0,
+      "refused": true,
+      "found": []
+    },
+    {
+      "id": 39,
+      "difficulty": "hard",
+      "in_scope": false,
+      "rank": 0,
+      "refused": true,
+      "found": []
+    },
+    {
+      "id": 40,
+      "difficulty": "hard",
+      "in_scope": false,
+      "rank": 0,
+      "refused": true,
+      "found": []
+    }
+  ]
+}

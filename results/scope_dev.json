@@ -1,0 +1,400 @@
+{
+  "sha256": "a5ca4102f48310bbe3d5a39a49d495a30eedb8285ab94a0baf9947c83b537edd",
+  "in_scope": 24,
+  "out_of_scope": 24,
+  "baseline": {
+    "threshold": 0.0,
+    "false_refusals": 0,
+    "correct_refusals": 10
+  },
+  "selected": {
+    "threshold": 0.88,
+    "false_refusals": 0,
+    "correct_refusals": 23
+  },
+  "grid": [
+    {
+      "threshold": 0.0,
+      "false_refusals": 0,
+      "correct_refusals": 10
+    },
+    {
+      "threshold": 0.82,
+      "false_refusals": 0,
+      "correct_refusals": 13
+    },
+    {
+      "threshold": 0.84,
+      "false_refusals": 0,
+      "correct_refusals": 22
+    },
+    {
+      "threshold": 0.86,
+      "false_refusals": 0,
+      "correct_refusals": 22
+    },
+    {
+      "threshold": 0.88,
+      "false_refusals": 0,
+      "correct_refusals": 23
+    },
+    {
+      "threshold": 0.9,
+      "false_refusals": 0,
+      "correct_refusals": 23
+    },
+    {
+      "threshold": 0.92,
+      "false_refusals": 0,
+      "correct_refusals": 23
+    },
+    {
+      "threshold": 0.95,
+      "false_refusals": 0,
+      "correct_refusals": 23
+    },
+    {
+      "threshold": 1.01,
+      "false_refusals": 0,
+      "correct_refusals": 23
+    }
+  ],
+  "rows": [
+    {
+      "index": 0,
+      "in_scope": true,
+      "task": false,
+      "similarity": 0.8887351751327515,
+      "returned": true
+    },
+    {
+      "index": 1,
+      "in_scope": true,
+      "task": false,
+      "similarity": 0.867296576499939,
+      "returned": true
+    },
+    {
+      "index": 2,
+      "in_scope": true,
+      "task": false,
+      "similarity": 0.8430187702178955,
+      "returned": true
+    },
+    {
+      "index": 3,
+      "in_scope": true,
+      "task": false,
+      "similarity": 0.8816762566566467,
+      "returned": true
+    },
+    {
+      "index": 4,
+      "in_scope": true,
+      "task": false,
+      "similarity": 0.8340023159980774,
+      "returned": true
+    },
+    {
+      "index": 5,
+      "in_scope": true,
+      "task": false,
+      "similarity": 0.8763639330863953,
+      "returned": true
+    },
+    {
+      "index": 6,
+      "in_scope": true,
+      "task": false,
+      "similarity": 0.8850798606872559,
+      "returned": true
+    },
+    {
+      "index": 7,
+      "in_scope": true,
+      "task": false,
+      "similarity": 0.8674331903457642,
+      "returned": true
+    },
+    {
+      "index": 8,
+      "in_scope": true,
+      "task": false,
+      "similarity": 0.8556200265884399,
+      "returned": true
+    },
+    {
+      "index": 9,
+      "in_scope": true,
+      "task": false,
+      "similarity": 0.8457416296005249,
+      "returned": true
+    },
+    {
+      "index": 10,
+      "in_scope": true,
+      "task": false,
+      "similarity": 0.8873267769813538,
+      "returned": true
+    },
+    {
+      "index": 11,
+      "in_scope": true,
+      "task": false,
+      "similarity": 0.8359608054161072,
+      "returned": true
+    },
+    {
+      "index": 12,
+      "in_scope": true,
+      "task": false,
+      "similarity": 0.8587784171104431,
+      "returned": true
+    },
+    {
+      "index": 13,
+      "in_scope": true,
+      "task": false,
+      "similarity": 0.8501014709472656,
+      "returned": true
+    },
+    {
+      "index": 14,
+      "in_scope": true,
+      "task": false,
+      "similarity": 0.8790261149406433,
+      "returned": true
+    },
+    {
+      "index": 15,
+      "in_scope": true,
+      "task": false,
+      "similarity": 0.8654130697250366,
+      "returned": true
+    },
+    {
+      "index": 16,
+      "in_scope": true,
+      "task": false,
+      "similarity": 0.8451690673828125,
+      "returned": true
+    },
+    {
+      "index": 17,
+      "in_scope": true,
+      "task": false,
+      "similarity": 0.8548787832260132,
+      "returned": true
+    },
+    {
+      "index": 18,
+      "in_scope": true,
+      "task": false,
+      "similarity": 0.8852665424346924,
+      "returned": true
+    },
+    {
+      "index": 19,
+      "in_scope": true,
+      "task": false,
+      "similarity": 0.8748374581336975,
+      "returned": true
+    },
+    {
+      "index": 20,
+      "in_scope": true,
+      "task": false,
+      "similarity": 0.8287665247917175,
+      "returned": true
+    },
+    {
+      "index": 21,
+      "in_scope": true,
+      "task": false,
+      "similarity": 0.8581472635269165,
+      "returned": true
+    },
+    {
+      "index": 22,
+      "in_scope": true,
+      "task": false,
+      "similarity": 0.8588888645172119,
+      "returned": true
+    },
+    {
+      "index": 23,
+      "in_scope": true,
+      "task": false,
+      "similarity": 0.8766676187515259,
+      "returned": true
+    },
+    {
+      "index": 24,
+      "in_scope": false,
+      "task": true,
+      "similarity": 0.7851449847221375,
+      "returned": false
+    },
+    {
+      "index": 25,
+      "in_scope": false,
+      "task": false,
+      "similarity": 0.7880403995513916,
+      "returned": false
+    },
+    {
+      "index": 26,
+      "in_scope": false,
+      "task": false,
+      "similarity": 0.7402942180633545,
+      "returned": false
+    },
+    {
+      "index": 27,
+      "in_scope": false,
+      "task": false,
+      "similarity": 0.7965234518051147,
+      "returned": false
+    },
+    {
+      "index": 28,
+      "in_scope": false,
+      "task": false,
+      "similarity": 0.7952693700790405,
+      "returned": false
+    },
+    {
+      "index": 29,
+      "in_scope": false,
+      "task": false,
+      "similarity": 0.7822246551513672,
+      "returned": false
+    },
+    {
+      "index": 30,
+      "in_scope": false,
+      "task": false,
+      "similarity": 0.7983559370040894,
+      "returned": false
+    },
+    {
+      "index": 31,
+      "in_scope": false,
+      "task": false,
+      "similarity": 0.7682806253433228,
+      "returned": false
+    },
+    {
+      "index": 32,
+      "in_scope": false,
+      "task": false,
+      "similarity": 0.7635533809661865,
+      "returned": false
+    },
+    {
+      "index": 33,
+      "in_scope": false,
+      "task": false,
+      "similarity": 0.7989615201950073,
+      "returned": false
+    },
+    {
+      "index": 34,
+      "in_scope": false,
+      "task": true,
+      "similarity": 0.8165469765663147,
+      "returned": true
+    },
+    {
+      "index": 35,
+      "in_scope": false,
+      "task": true,
+      "similarity": 0.8292543888092041,
+      "returned": true
+    },
+    {
+      "index": 36,
+      "in_scope": false,
+      "task": true,
+      "similarity": 0.8371149301528931,
+      "returned": true
+    },
+    {
+      "index": 37,
+      "in_scope": false,
+      "task": true,
+      "similarity": 0.8218360543251038,
+      "returned": true
+    },
+    {
+      "index": 38,
+      "in_scope": false,
+      "task": true,
+      "similarity": 0.8269141912460327,
+      "returned": true
+    },
+    {
+      "index": 39,
+      "in_scope": false,
+      "task": true,
+      "similarity": 0.8351373672485352,
+      "returned": true
+    },
+    {
+      "index": 40,
+      "in_scope": false,
+      "task": true,
+      "similarity": 0.8673480749130249,
+      "returned": true
+    },
+    {
+      "index": 41,
+      "in_scope": false,
+      "task": true,
+      "similarity": 0.8167619705200195,
+      "returned": true
+    },
+    {
+      "index": 42,
+      "in_scope": false,
+      "task": true,
+      "similarity": 0.838995099067688,
+      "returned": true
+    },
+    {
+      "index": 43,
+      "in_scope": false,
+      "task": true,
+      "similarity": 0.8183341026306152,
+      "returned": true
+    },
+    {
+      "index": 44,
+      "in_scope": false,
+      "task": true,
+      "similarity": 0.8270902037620544,
+      "returned": true
+    },
+    {
+      "index": 45,
+      "in_scope": false,
+      "task": true,
+      "similarity": 0.832625150680542,
+      "returned": true
+    },
+    {
+      "index": 46,
+      "in_scope": false,
+      "task": false,
+      "similarity": 0.8099293112754822,
+      "returned": true
+    },
+    {
+      "index": 47,
+      "in_scope": false,
+      "task": true,
+      "similarity": 0.8372833728790283,
+      "returned": true
+    }
+  ]
+}

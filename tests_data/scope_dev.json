@@ -1,0 +1,194 @@
+[
+  {
+    "q": "Ai có thể yêu cầu tòa án tuyên bố một người mất tích?",
+    "in_scope": true
+  },
+  {
+    "q": "Thời hạn bảo hành tài sản mua bán bắt đầu từ khi nào?",
+    "in_scope": true
+  },
+  {
+    "q": "Bên thuê nhà có được tự ý cho người khác thuê lại không?",
+    "in_scope": true
+  },
+  {
+    "q": "Khi bên vay không trả nợ đúng hạn thì bên cho vay có thể đòi lãi thế nào?",
+    "in_scope": true
+  },
+  {
+    "q": "Khi nào hợp đồng dân sự bị vô hiệu do giả tạo?",
+    "in_scope": true
+  },
+  {
+    "q": "Người dưới mười tám tuổi có được lập di chúc không?",
+    "in_scope": true
+  },
+  {
+    "q": "Người lao động chưa thành niên có được làm thêm giờ không?",
+    "in_scope": true
+  },
+  {
+    "q": "Tôi làm việc vào ngày lễ thì lương làm thêm tính ra sao?",
+    "in_scope": true
+  },
+  {
+    "q": "Một tuần công nhân được nghỉ tối thiểu bao nhiêu giờ liên tục?",
+    "in_scope": true
+  },
+  {
+    "q": "Lao động nữ nuôi con nhỏ có bị xử lý kỷ luật ở công ty không?",
+    "in_scope": true
+  },
+  {
+    "q": "Người lao động bị tạm đình chỉ công việc có được tạm ứng tiền lương không?",
+    "in_scope": true
+  },
+  {
+    "q": "Công ty ra quyết định sa thải nhân viên căn cứ vào những hành vi nào?",
+    "in_scope": true
+  },
+  {
+    "q": "Đơn khởi kiện dân sự phải có những nội dung chính nào?",
+    "in_scope": true
+  },
+  {
+    "q": "Trong phiên tòa dân sự, ai được đứng ra làm người phiên dịch?",
+    "in_scope": true
+  },
+  {
+    "q": "Trường hợp nào tòa án đình chỉ giải quyết vụ án dân sự?",
+    "in_scope": true
+  },
+  {
+    "q": "Việc giải thể công ty phải tuân theo những điều kiện gì?",
+    "in_scope": true
+  },
+  {
+    "q": "Ai quyết định tăng vốn điều lệ của công ty cổ phần?",
+    "in_scope": true
+  },
+  {
+    "q": "Doanh nghiệp có được lựa chọn hình thức con dấu không?",
+    "in_scope": true
+  },
+  {
+    "q": "Theo Luật Thuế thu nhập doanh nghiệp, tính thu nhập chịu thuế thế nào?",
+    "in_scope": true
+  },
+  {
+    "q": "Hộ kinh doanh có thuộc đối tượng nộp thuế giá trị gia tăng không?",
+    "in_scope": true
+  },
+  {
+    "q": "Pháp luật có bảo vệ hình ảnh của trẻ em khi đăng lên mạng xã hội không?",
+    "in_scope": true
+  },
+  {
+    "q": "Việc gửi đơn khởi kiện trực tuyến qua cổng điện tử cần tuân thủ quy định gì?",
+    "in_scope": true
+  },
+  {
+    "q": "Công ty không cấp trang bị bảo hộ cá nhân cho công nhân có vi phạm luật an toàn lao động không?",
+    "in_scope": true
+  },
+  {
+    "q": "Khi thành lập doanh nghiệp phần mềm, hồ sơ đăng ký công ty TNHH gồm những gì?",
+    "in_scope": true
+  },
+  {
+    "q": "Chỉ tôi cách đổi độ sáng màn hình máy tính.",
+    "in_scope": false
+  },
+  {
+    "q": "Tóm tắt cốt truyện phim khoa học viễn tưởng mới nhất.",
+    "in_scope": false
+  },
+  {
+    "q": "Thành phố nào đăng cai Thế vận hội mùa hè năm sau?",
+    "in_scope": false
+  },
+  {
+    "q": "Cây cà phê bị vàng lá phải chăm sóc thế nào?",
+    "in_scope": false
+  },
+  {
+    "q": "Bạn có thể sáng tác nhạc cho lễ khai trương được không?",
+    "in_scope": false
+  },
+  {
+    "q": "Một mét khối nước nặng bao nhiêu ký?",
+    "in_scope": false
+  },
+  {
+    "q": "Mẹo bảo quản bánh ngọt không bị khô là gì?",
+    "in_scope": false
+  },
+  {
+    "q": "Tìm chuyến bay giá rẻ từ Huế tới Hà Nội.",
+    "in_scope": false
+  },
+  {
+    "q": "Nhà hàng nào còn mở cửa gần đây?",
+    "in_scope": false
+  },
+  {
+    "q": "Làm thế nào để cải thiện tốc độ chạy năm cây số?",
+    "in_scope": false
+  },
+  {
+    "q": "Hướng dẫn sửa lỗi kết nối máy in cho phòng nhân sự công ty.",
+    "in_scope": false
+  },
+  {
+    "q": "Giúp tôi tạo slide trình bày về tuyển dụng nhân viên.",
+    "in_scope": false
+  },
+  {
+    "q": "Viết kịch bản phim ngắn về một phiên tòa dân sự.",
+    "in_scope": false
+  },
+  {
+    "q": "Tạo mã Python để thống kê thời gian làm thêm giờ theo từng tháng.",
+    "in_scope": false
+  },
+  {
+    "q": "Chuyển báo cáo kết quả kinh doanh từ định dạng DOCX sang PDF.",
+    "in_scope": false
+  },
+  {
+    "q": "Gợi ý bảng màu cho website tư vấn pháp luật lao động.",
+    "in_scope": false
+  },
+  {
+    "q": "Kiểm tra chính tả đoạn giới thiệu về thuế thu nhập doanh nghiệp.",
+    "in_scope": false
+  },
+  {
+    "q": "Tôi cần một công thức Google Sheets để lọc tên người lao động trùng nhau.",
+    "in_scope": false
+  },
+  {
+    "q": "Nhờ bạn dịch bản nội quy của doanh nghiệp sang tiếng Nhật.",
+    "in_scope": false
+  },
+  {
+    "q": "Đề xuất slogan quảng cáo cho văn phòng luật sư chuyên về hợp đồng.",
+    "in_scope": false
+  },
+  {
+    "q": "Phần mềm nào giúp nén các tệp hồ sơ đăng ký doanh nghiệp?",
+    "in_scope": false
+  },
+  {
+    "q": "Làm sao bật thông báo email tự động khi người lao động gửi đơn xin nghỉ?",
+    "in_scope": false
+  },
+  {
+    "q": "Cho tôi mẫu email chúc mừng sinh nhật nhân viên mới.",
+    "in_scope": false
+  },
+  {
+    "q": "Chỉ tôi cách căn lề và chỉnh cỡ chữ trong báo cáo thuế.",
+    "in_scope": false
+  }
+]
