@@ -13,6 +13,9 @@ def main():
         raise ValueError("Holdout changed")
     cases = [r for r in read(HOLDOUT) if r["key"]]
     catalog = {item["id"]: item["so_hieu"] for item in read(DATA / "catalog.json")}
+    for path in (DATA / "expanded").glob("*.json"):
+        meta = read(path)["meta"]
+        catalog[meta["id"]] = meta["so_hieu"]
     docs = corpus()
     assert all(row["key"] in docs for row in cases)
 

@@ -1,6 +1,6 @@
 # ViLawGPT
 
-Tra cứu điều luật Việt Nam bằng tiếng Việt tự nhiên hoặc số hiệu văn bản. Bản cục bộ trả về trích đoạn, số điều, tên văn bản và liên kết VBPL để người đọc kiểm tra.
+Tra cứu điều luật Việt Nam bằng tiếng Việt tự nhiên hoặc số hiệu văn bản. Bản cục bộ trả về trích đoạn, số điều, tên văn bản và liên kết nguồn để người đọc kiểm tra.
 
 [Notebook](notebooks/ViLaw.ipynb) · [Bàn giao](results/BAN_GIAO.md) · [Cấu trúc thư mục](docs/CAU_TRUC.md) · [Hướng dẫn chạy](docs/RUN-LOCAL.md) · [Slide](docs/slides/slide.pdf)
 
@@ -30,7 +30,7 @@ Chênh lệch MRR@5 so với E5 gốc, khoảng tin cậy 95% từ 2.000 lần l
 
 ## Chạy trên Windows
 
-Mở PowerShell trong thư mục ViLawGPT. Cần Python 3.12, uv và bộ dữ liệu, chỉ mục của dự án. Lần đầu cần Internet nếu chưa lưu E5.
+Mở PowerShell trong thư mục ViLawGPT. Cần Python 3.12, uv và bộ dữ liệu, chỉ mục của dự án. Sau khi clone, đặt `vilaw_index.faiss` và `vilaw_keys.json` gốc vào `data_pipeline/data/processed/` theo [hướng dẫn](docs/RUN-LOCAL.md). Lần đầu cần Internet nếu chưa lưu E5.
 
 ```powershell
 .\Start-ViLaw.ps1
@@ -50,10 +50,10 @@ flowchart TD
     F --> R[Xếp hạng theo ngữ nghĩa, từ khóa và tiêu đề]
     R --> S[Kiểm tra nguồn và chọn khoản]
     K --> S
-    S --> T[Trích đoạn và liên kết VBPL hoặc từ chối]
+    S --> T[Trích đoạn và liên kết nguồn hoặc từ chối]
 ```
 
-Bộ gốc có 2.552 mục. Bản mới nối 64 vector vào RAM khi khởi động, tổng cộng 2.616 mục thuộc 36 mã hồ sơ. Một số mục chỉ có tiêu đề. Trạng thái hiệu lực phản ánh thời điểm thu thập. Hãy kiểm tra văn bản hiện hành trước khi sử dụng.
+Bộ gốc có 2.552 mục. Bản mới nối 71 vector vào RAM khi khởi động, tổng cộng 2.623 mục thuộc 37 mã hồ sơ. Có 2.537 mục có thân bài và 86 mục chỉ có tiêu đề. Trạng thái hiệu lực phản ánh thời điểm thu thập. Hãy kiểm tra văn bản hiện hành trước khi sử dụng.
 
 ## Đánh giá truy xuất trên web cục bộ
 

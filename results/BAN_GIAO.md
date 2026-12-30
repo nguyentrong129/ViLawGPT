@@ -40,7 +40,7 @@ Chênh lệch MRR@5 so với E5 gốc, khoảng tin cậy 95% từ 2.000 lần l
 | LoRA và Cross-Encoder | 27/30 | 30/30 | 30/30 | 0,9389 |
 | Web E5-base và luật tra cứu | 27/30 | 30/30 | 30/30 | 0,9500 |
 
-[Đối chiếu từng câu của V3](local-v3.json) dùng 30 câu có nhãn và 2.530 mục có thân bài. Web xét cả 86 mục chỉ có tiêu đề và dùng thêm tra cứu theo số hiệu. V3 không có bộ từ chối nên không chấm 5 câu ngoài phạm vi. Kết quả này chưa cho thấy lợi ích khi thay cấu hình web mặc định. Chạy lại bằng lệnh `.venv/Scripts/python -B -m backend.scripts.check_local_v3` sau khi dựng chỉ mục V3.
+[Đối chiếu từng câu của V3](local-v3.json) dùng 30 câu có nhãn và 2.537 mục có thân bài. Web xét cả 86 mục chỉ có tiêu đề và dùng thêm tra cứu theo số hiệu. V3 không có bộ từ chối nên không chấm 5 câu ngoài phạm vi. Kết quả này chưa cho thấy lợi ích khi thay cấu hình web mặc định. Chạy lại bằng lệnh `.venv/Scripts/python -B -m backend.scripts.check_local_v3` sau khi dựng chỉ mục V3.
 
 ## Gợi ý viết CV
 
@@ -51,18 +51,21 @@ Tinh chỉnh multilingual-e5-small bằng LoRA và mẫu âm khó BM25 trên GPU
 - [Sơ đồ thư mục và sao lưu](../docs/CAU_TRUC.md) giải thích vai trò từng phần. Bản README và Colab trước khi sắp xếp được giữ trong docs/README-R2AI.md và local_runs/ViLaw-Colab-original.ipynb. local_runs/before-reorg.zip lưu một số tệp mã và tài liệu trước sửa, không chứa toàn bộ mô hình hay dữ liệu.
 - [Truy xuất](../backend/app/search.py) hỗ trợ viết tắt như BLLĐ, BLDS, HĐLĐ và CTCP. Khi có số hiệu cùng điều, tra khóa trực tiếp. Nếu chỉ định khoản đánh số, lấy phần tương ứng trong điều. Một số định dạng phức tạp như trích nhiều điều, điểm lồng nhau chưa được kiểm định.
 - [Bộ dữ liệu bổ sung](../data_pipeline/data/supplement/179942.json) gồm 59 điều được tách từ bản lưu VBPL 179942. Đã đối chiếu tiêu đề, số hiệu với [Cổng Chính phủ](https://vanban.chinhphu.vn/?docid=214597&pageid=27160). Bản lưu không bảo đảm văn bản còn nguyên hiệu lực. Không xác minh được phiên bản hiện hành trực tiếp trên VBPL do lỗi chứng chỉ.
-- [Nghị định 293/2025/NĐ-CP](https://vanban.chinhphu.vn/?classid=1&docid=215832&pageid=27160&typegroupid=4) bổ sung 5 điều theo [toàn văn](https://xaydungchinhsach.chinhphu.vn/nghi-dinh-so-293-2025-nd-cp-quy-dinh-muc-luong-toi-thieu-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-lao-dong-119251110172808433.htm), không gồm phụ lục. Chưa kiểm tra hiệu lực hiện hành. Tổng số mục là 2.616.
-- Chỉ mục FAISS, embedding dự phòng, dấu tiến độ và E5 cũ giữ nguyên. Tệp 179942.npz bổ sung 59 vector 768 chiều. Mỗi phần bổ sung cần có cặp JSON và NPZ. Kiểm tra /health để nhận biết. 36 mã hồ sơ tương ứng 35 số hiệu, có hai hồ sơ cùng 59/2020/QH14. 86 mục gốc thiếu thân bài theo kiểm tra số dòng.
+- [Nghị định 293/2025/NĐ-CP](https://vanban.chinhphu.vn/?classid=1&docid=215832&pageid=27160&typegroupid=4) bổ sung 5 điều theo [toàn văn](https://xaydungchinhsach.chinhphu.vn/nghi-dinh-so-293-2025-nd-cp-quy-dinh-muc-luong-toi-thieu-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-lao-dong-119251110172808433.htm), không gồm phụ lục. Chưa kiểm tra hiệu lực hiện hành. Khi đó kho có 2.616 mục.
+- [Nghị định 161/2026/NĐ-CP](https://vanban.chinhphu.vn/?classid=1&docid=218107&orggroupid=2&pageid=27160) bổ sung 7 điều, nâng tổng lên 2.623 mục. Trạng thái hiệu lực hiện hành trong ứng dụng vẫn là “Chưa xác minh”.
+- Chỉ mục FAISS, embedding dự phòng, dấu tiến độ và E5 cũ giữ nguyên. Tệp 179942.npz bổ sung 59 vector 768 chiều. Mỗi phần bổ sung cần có cặp JSON và NPZ. Kiểm tra /health để nhận biết. 37 mã hồ sơ tương ứng 36 số hiệu, có hai hồ sơ cùng 59/2020/QH14. 86 mục gốc thiếu thân bài theo kiểm tra số dòng.
 
 ## Tái lập trong PowerShell
 
-Đi từ thư mục gốc. Bốn lệnh đầu chỉ cần khi dựng lại phần bổ sung. Bản cục bộ đã có các tệp này.
+Đi từ thư mục gốc. Sáu lệnh đầu dùng để dựng lại phần bổ sung. Khi đã có JSON trong Git, chỉ cần các lệnh embed_supplement. Bản cục bộ đã có các tệp này.
 
 ```powershell
 .venv\Scripts\python -B -m data_pipeline.builders.supplement
 .venv\Scripts\python -B -m backend.scripts.embed_supplement
 .venv\Scripts\python -B -m data_pipeline.builders.expand_law
 .venv\Scripts\python -B -m backend.scripts.embed_supplement --doc 215832
+.venv\Scripts\python -B -m data_pipeline.builders.public_wages
+.venv\Scripts\python -B -m backend.scripts.embed_supplement --doc 218107
 .venv\Scripts\python -B -m backend.scripts.evaluate_local
 .venv\Scripts\python -B -m pytest -q backend/tests
 ```
@@ -77,14 +80,14 @@ Tinh chỉnh multilingual-e5-small bằng LoRA và mẫu âm khó BM25 trên GPU
 | Hit@3 và Hit@5 | 100% | 100% | 100% |
 | MRR@5 | 0,950 | 0,911 | 0,950 |
 | Từ chối ngoài phạm vi | 5/5 | 5/5 | 5/5 |
-| Trung vị truy vấn trên 35 câu | 43,3 ms | 54,4 ms | 52,1 ms |
+| Trung vị truy vấn trên 35 câu | 42,1 ms | 53,5 ms | 43,6 ms |
 
 Đây là lần đo CPU tại máy dự án, bỏ thời gian khởi động và HTTP. Mỗi câu có một điều đích nên Hit@k tương đương Recall@k trên bộ nhãn này. MRR@5 lấy trung bình nghịch đảo thứ hạng, tính 0 khi không tìm thấy. BM25 dùng toàn văn và trọng số tiêu đề, giữ ở chế độ thử vì kém hơn cách xếp hạng đang dùng. Các thay đổi đồng thời về corpus và phân tích câu khiến so sánh gốc với bản mới không cô lập được từng yếu tố. Điểm nội bộ không phải điểm thi.
 
 **Hai phép kiểm tra định danh độc lập** sử dụng câu mẫu có cả số hiệu lẫn điều.
 
 - Với 68/2025/QH15, từ 0/59 lên 59/59 do bổ sung văn bản còn thiếu. Chỉ đo khả năng tra đúng khóa.
-- Với 59 điều đầu 45/2019/QH14 đã có ở cả hai bản, cả hai trả đúng 59/59. Trung vị giảm từ 12,567 ms xuống 0,336 ms khi bỏ qua bước mã hóa E5. Tốc độ thực tế phụ thuộc máy.
+- Với 59 điều đầu 45/2019/QH14 đã có ở cả hai bản, cả hai trả đúng 59/59. Trung vị giảm từ 10,921 ms xuống 0,427 ms khi bỏ qua bước mã hóa E5. Tốc độ thực tế phụ thuộc máy.
 
 [Chi tiết lần chạy](retrieval.json) gồm khóa dự đoán và thứ hạng, theo đúng thứ tự câu hỏi. Các phép thử không đánh giá chất lượng Gemini, Qwen, hiệu lực pháp luật hoặc độ chính xác lời tư vấn.
 

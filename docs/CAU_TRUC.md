@@ -19,7 +19,7 @@ Mọi đường dẫn trong bảng tính từ thư mục gốc `D:\CV\ViLaw\ViLa
 | `notebooks/ViLaw.ipynb` | Notebook chính chạy cục bộ trên CPU |
 | `tests_data/holdout.json` | Câu hỏi và khóa điều dùng để đánh giá, giữ nguyên thứ tự |
 | .models/v3/vilaw_e5/ | Adapter LoRA đã chọn bằng best.json, lịch sử và 3 checkpoint kèm SHA-256. Giữ cả thư mục |
-| .models/v3/local-384.npz | Chỉ mục riêng cho 2.530 mục có thân bài, có thể dựng lại bằng local_v3 |
+| .models/v3/local-384.npz | Chỉ mục riêng cho 2.537 mục có thân bài, có thể dựng lại bằng local_v3 |
 | local_runs/retrieval/ | Dữ liệu GreenNode, nhãn riêng, cấu hình Kaggle, dự đoán thô. Sao lưu riêng, tránh chia sẻ nhãn |
 | results/ | Bàn giao, điểm cục bộ, khóa dữ liệu và chỉ số đánh giá V3 |
 | data_pipeline/data/expanded/ | 215832.json và 215832.npz chứa 5 điều của Nghị định 293/2025/NĐ-CP |
